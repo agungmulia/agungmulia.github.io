@@ -1,10 +1,13 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FileText } from '@lucide/vue'
 import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
+
+// three.js is only needed here, so it loads in its own chunk after first paint.
+const HeroScene = defineAsyncComponent(() => import('./HeroScene.vue'))
 
 const { t } = useI18n()
 const { stats } = useContent()
@@ -46,6 +49,7 @@ function animateCount(index, target, duration = 1200) {
 }
 
 const statsRow = ref(null)
+const portrait = ref(null)
 let statsObserver
 
 onMounted(() => {
@@ -77,7 +81,7 @@ function resetTilt(event) {
 </script>
 
 <template>
-  <section id="home" class="relative flex items-center pb-16 pt-28 md:min-h-[100dvh] md:pb-0 md:pt-24">
+  <section id="home" class="relative flex items-center overflow-x-clip pb-16 pt-28 md:min-h-[100dvh] md:pb-0 md:pt-24">
     <div class="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-2 md:items-center md:gap-12">
       <div data-reveal class="text-center md:text-left">
         <p class="mb-4 text-sm text-accent-pink">
@@ -121,6 +125,7 @@ function resetTilt(event) {
 
       <div data-reveal class="mx-auto flex max-w-xs justify-center md:max-w-md">
         <img
+          ref="portrait"
           :src="`./img/${profile.heroImage}`"
           :alt="t('hero.imageAlt')"
           width="1277"
@@ -132,5 +137,7 @@ function resetTilt(event) {
         />
       </div>
     </div>
+
+    <HeroScene :anchor="portrait" />
   </section>
 </template>
