@@ -67,15 +67,26 @@ body {
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
-/* Scroll-reveal: elements start hidden, .in-view (toggled by useReveal) fades/slides them in */
+/* Scroll-reveal: hidden until useReveal adds .in-view, then a one-off keyframe plays.
+   A keyframe (not a transition) so components with their own `transition` or inline
+   tilt transform, like the skill and project cards, can't cancel it. */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 [data-reveal].in-view {
   opacity: 1;
-  transform: translateY(0);
+  animation: reveal-up 0.7s ease backwards;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 :focus-visible {
@@ -83,19 +94,12 @@ body {
   outline-offset: 3px;
 }
 
+/* Reduced motion keeps the reveal as a plain fade, with no movement. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  [data-reveal].in-view {
+    animation-name: reveal-fade;
   }
 }
