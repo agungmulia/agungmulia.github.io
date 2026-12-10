@@ -36,7 +36,7 @@ function resetTilt(event) {
 </script>
 
 <template>
-  <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28">
+  <section id="skills" class="relative overflow-hidden py-16 sm:py-20 lg:py-24">
     <div
       class="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.28), transparent 70%)"

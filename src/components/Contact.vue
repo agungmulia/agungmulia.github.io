@@ -25,7 +25,7 @@ const contactMethods = computed(() => [
 </script>
 
 <template>
-  <footer id="contact" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
+  <footer id="contact" class="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
     <div data-reveal class="text-center">
       <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('contact.title') }} <span class="text-accent-pink">{{ t('contact.accent') }}</span>

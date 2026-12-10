@@ -7,7 +7,7 @@ const { services } = useContent()
 </script>
 
 <template>
-  <section id="about" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
+  <section id="about" class="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
     <div data-reveal class="mx-auto max-w-2xl text-center">
       <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('about.title') }} <span class="text-accent-pink">{{ t('about.accent') }}</span>

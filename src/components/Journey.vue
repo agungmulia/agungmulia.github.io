@@ -32,7 +32,7 @@ function close() {
 </script>
 
 <template>
-  <section id="experience" class="bg-surface py-16 sm:py-24 lg:py-28">
+  <section id="experience" class="bg-surface py-16 sm:py-20 lg:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <h2 data-reveal class="text-center font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('journey.title') }} <span class="text-accent-pink">{{ t('journey.accent') }}</span>
