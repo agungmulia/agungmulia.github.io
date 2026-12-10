@@ -2,6 +2,7 @@
 import { Terminal, Monitor, Server, Database, Cloud, Bot, Languages } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '../composables/useContent'
+import { tilt, resetTilt } from '../composables/glassTilt'
 
 const { t } = useI18n()
 const { skills } = useContent()
@@ -15,35 +16,17 @@ const icons = {
   ai: Bot,
   languages: Languages,
 }
-
-function tilt(event) {
-  const card = event.currentTarget
-  const rect = card.getBoundingClientRect()
-  const x = (event.clientX - rect.left) / rect.width
-  const y = (event.clientY - rect.top) / rect.height
-  card.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 14}deg) rotateY(${(x - 0.5) * 14}deg) scale3d(1.02, 1.02, 1.02)`
-  card.style.setProperty('--mx', `${x * 100}%`)
-  card.style.setProperty('--my', `${y * 100}%`)
-}
-
-function resetTilt(event) {
-  event.currentTarget.style.transform = ''
-}
 </script>
 
 <template>
   <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28">
     <div
       class="absolute -left-24 top-0 h-[28rem] w-[28rem] animate-breathe rounded-full blur-2xl"
-      style="background: radial-gradient(circle, rgb(236 72 153 / 0.28), transparent 70%)"
+      style="background: radial-gradient(circle, rgb(236 72 153 / 0.4), transparent 70%)"
     />
     <div
       class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] animate-breathe rounded-full blur-2xl [animation-delay:-2.5s]"
-      style="background: radial-gradient(circle, rgb(236 72 153 / 0.2), transparent 70%)"
-    />
-    <div
-      class="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 animate-breathe rounded-full blur-2xl [animation-delay:-4s]"
-      style="background: radial-gradient(circle, rgb(236 72 153 / 0.14), transparent 70%)"
+      style="background: radial-gradient(circle, rgb(236 72 153 / 0.32), transparent 70%)"
     />
 
     <div class="relative mx-auto max-w-6xl px-6">
@@ -53,10 +36,14 @@ function resetTilt(event) {
 
       <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         <div
-          v-for="group in skills"
+          v-for="(group, index) in skills"
           :key="group.id"
           data-reveal
-          class="glass-card rounded-2xl p-6"
+          class="glass-card rounded-3xl p-6"
+          :class="
+            index === skills.length - 1 &&
+            'md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:col-start-2 lg:w-full'
+          "
           @pointermove="tilt"
           @pointerleave="resetTilt"
         >
@@ -71,7 +58,7 @@ function resetTilt(event) {
               <li
                 v-for="item in group.items"
                 :key="item"
-                class="rounded-full border border-line/10 px-3 py-1 text-xs text-body"
+                class="glass-chip rounded-full px-3 py-1 text-xs text-body"
               >
                 {{ item }}
               </li>
@@ -82,52 +69,3 @@ function resetTilt(event) {
     </div>
   </section>
 </template>
-
-<style scoped>
-.glass-card {
-  position: relative;
-  overflow: hidden;
-  background: rgb(var(--color-panel) / 0.5);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgb(var(--color-line) / 0.14);
-  border-bottom-color: rgb(var(--color-line) / 0.05);
-  border-right-color: rgb(var(--color-line) / 0.08);
-  box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-  will-change: transform;
-}
-
-.glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 30%),
-    rgb(255 255 255 / 0.14),
-    transparent 55%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.glass-card:hover::before {
-  opacity: 1;
-}
-
-.glass-card:hover {
-  box-shadow: 0 30px 54px -20px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.16);
-}
-
-.glass-card-content {
-  transform: translateZ(24px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glass-card {
-    transition: none;
-  }
-}
-</style>

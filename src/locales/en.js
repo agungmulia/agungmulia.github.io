@@ -15,11 +15,12 @@ export default {
   },
   common: {
     close: 'Close',
+    details: 'Details',
     backToTop: 'Back to top',
   },
   profile: {
     tagline:
-      'Full-stack software engineer with 4 years of professional experience building scalable backend services, e-commerce integrations, and responsive frontends. Proficient in Node.js, TypeScript, React, Vue, Docker, and microservices architecture — delivering production systems for SaaS, e-commerce, and AI-powered platforms across Singapore and Indonesia based companies.',
+      'Full-stack software engineer with 4 years of professional experience building scalable backend services, e-commerce integrations, and responsive frontends. Proficient in Node.js, TypeScript, React, Vue, Docker, and microservices architecture, delivering production systems for SaaS, e-commerce, and AI-powered platforms across Singapore and Indonesia based companies.',
   },
   hero: {
     greeting: "Hi, I'm",
@@ -39,39 +40,33 @@ export default {
   },
   services: {
     backend: {
-      title: 'Backend & Microservices',
-      summary: 'Reliable, well-tested services that scale with order and event volume.',
-      detail:
-        'I design event-driven microservices with Node.js, NestJS, Docker, and RabbitMQ — including Shopee, Shopify, and TikTok Shop integrations handling thousands of daily order events.',
+      title: 'Backend Development',
+      summary: 'Building and maintaining backend services, APIs, and integrations that support business applications.',
       points: [
-        'REST APIs with Node.js, NestJS, Laravel, Spring Boot',
-        'MongoDB, MySQL, PostgreSQL data layers',
-        'Docker containerization and CI/CD pipelines',
-        'RabbitMQ messaging, retry logic, and dead-letter queues',
+        'Node.js, NestJS, and REST APIs',
+        'PostgreSQL, MySQL, and MongoDB',
+        'RabbitMQ, Docker, and CI/CD',
+        'Third-party integrations and event-driven systems',
       ],
     },
     frontend: {
-      title: 'Frontend Engineering',
-      summary: 'Pixel-accurate, high-performance interfaces from Figma to production.',
-      detail:
-        'I build responsive frontends with Vue, Nuxt, React, and Next, translating designs into reusable component libraries that speed up delivery across new features.',
+      title: 'Frontend Development',
+      summary: 'Turning designs and product requirements into responsive, maintainable web applications.',
       points: [
-        'Vue 2/3, Nuxt 3, React, Next.js',
-        'Tailwind CSS design systems',
-        'Figma-to-component handoff',
-        'Shared component libraries and patterns',
+        'Vue.js, Nuxt, React, and Next.js',
+        'JavaScript and TypeScript',
+        'Tailwind CSS and component architecture',
+        'Figma-to-frontend implementation',
       ],
     },
     ai: {
-      title: 'AI-Assisted Engineering',
-      summary: 'Using AI tooling to ship clean, maintainable code faster.',
-      detail:
-        'I integrate LLM capabilities into production features and use AI-assisted workflows to automate repetitive work without sacrificing code quality.',
+      title: 'AI & Automation',
+      summary: 'Using AI tools and automation to speed up development and build smarter product features.',
       points: [
-        'Claude Code, Codex, Windsurf',
-        'n8n automation and workflow pipelines',
-        'Ollama and open-source LLM integrations',
-        'AI-accelerated code review and implementation',
+        'Claude Code, Codex, and Windsurf',
+        'n8n workflows and integrations',
+        'LLM integrations with Ollama',
+        'AI-assisted development and code reviews',
       ],
     },
   },
@@ -179,6 +174,7 @@ export default {
   projects: {
     title: 'Recent',
     accent: 'Projects',
+    visit: 'View project',
     descriptions: {
       numpak:
         'A rebuild of my earlier Atma Jaya Rental project on the latest stack and versions: a Nuxt 4 web app in English and Indonesian, a NestJS API, and a Turborepo monorepo. Customers book cars with or without a driver, while drivers and admins get their own areas.',
@@ -189,6 +185,9 @@ export default {
       chatbot: 'Location-aware chatbot built on Ollama and OpenWebUI, integrated with Google Maps.',
       kartini: 'Web-based attendance system for SMK Kartini Batam — also my bachelor thesis.',
       messenger: 'Chatbot that converses with users and calculates days until a given birth date.',
+      'rental-web': 'Web frontend for the Atma Jaya Rental car rental system, built with Vue 3 and Tailwind.',
+      'rental-api': 'REST backend for the Atma Jaya Rental system, built with Laravel 9.',
+      'rental-mobile': 'Mobile app for the Atma Jaya Rental system, built in Java.',
       'navier-stokes': 'Simulating and modelling the lid-driven cavity problem with Python.',
     },
   },

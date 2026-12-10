@@ -4,10 +4,6 @@ import {
   Search,
   ArrowRight,
   Mail,
-  MessageCircle,
-  Code2,
-  Briefcase,
-  Camera,
   FileText,
   SunMoon,
   Languages,
@@ -18,6 +14,9 @@ import { useContent } from '../composables/useContent'
 import { useLocale } from '../composables/useLocale'
 import { useTheme } from '../composables/useTheme'
 import { useCvPreview } from '../composables/useCvPreview'
+import { brandIcons } from './brandIcons'
+import { scrollToSection as scrollTo } from '../composables/scrollToSection'
+import { spot } from '../composables/glassTilt'
 
 const { t } = useI18n()
 const { navLinks } = useContent()
@@ -29,12 +28,6 @@ const dialog = ref(null)
 const input = ref(null)
 const query = ref('')
 const activeIndex = ref(0)
-
-const socialIcons = { GitHub: Code2, LinkedIn: Briefcase, Instagram: Camera }
-
-function scrollTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-}
 
 const commands = computed(() => [
   ...navLinks.value.map((link) => ({
@@ -64,14 +57,14 @@ const commands = computed(() => [
     id: 'whatsapp',
     label: t('palette.messageWhatsapp'),
     hint: profile.whatsapp,
-    icon: MessageCircle,
+    icon: brandIcons.WhatsApp,
     run: () => window.open(profile.whatsappUrl, '_blank', 'noopener'),
   },
   ...profile.socials.map((social) => ({
     id: `social-${social.name}`,
     label: social.name,
     hint: social.url.replace('https://', ''),
-    icon: socialIcons[social.name],
+    icon: brandIcons[social.name],
     run: () => window.open(social.url, '_blank', 'noopener'),
   })),
   {
@@ -150,20 +143,22 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <template>
   <button
-    class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full border border-line/10 bg-panel/80 px-4 py-2.5 text-xs text-subtle shadow-lg backdrop-blur-md transition hover:border-accent-pink/40 hover:text-heading sm:flex"
+    class="glass-card glass-fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs text-body hover:text-heading sm:flex"
     :aria-label="t('palette.open')"
     @click="openPalette"
+    @pointermove="spot"
   >
     <Search :size="14" />
     {{ t('palette.button') }}
-    <kbd class="rounded border border-line/15 bg-chip/5 px-1.5 py-0.5 font-sans text-[10px]">⌘K</kbd>
+    <kbd class="glass-chip rounded-md px-1.5 py-0.5 font-sans text-[10px]">⌘K</kbd>
   </button>
 
   <dialog
     ref="dialog"
-    class="w-full max-w-xl rounded-2xl border border-line/10 bg-panel p-0 text-body backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+    class="w-full max-w-xl overflow-visible bg-transparent p-0 text-body backdrop:backdrop-blur-sm"
     @click="onBackdropClick"
   >
+   <div class="glass-card glass-dense rounded-3xl" @pointermove="spot">
     <div class="flex items-center gap-3 border-b border-line/10 px-5 py-4">
       <Search :size="18" class="shrink-0 text-subtle" />
       <input
@@ -171,10 +166,10 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
         v-model="query"
         type="text"
         :placeholder="t('palette.placeholder')"
-        class="w-full bg-transparent text-sm text-heading placeholder:text-subtle focus:outline-none"
+        class="w-full bg-transparent text-sm text-heading placeholder:text-muted focus:outline-none"
         @keydown="onKeydown"
       />
-      <kbd class="shrink-0 rounded border border-line/15 px-1.5 py-0.5 text-[10px] text-subtle">esc</kbd>
+      <kbd class="glass-chip shrink-0 rounded-md px-1.5 py-0.5 text-[10px] text-body">esc</kbd>
     </div>
 
     <ul class="max-h-80 overflow-y-auto p-2">
@@ -189,18 +184,16 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
         >
           <component :is="cmd.icon" :size="16" class="shrink-0 text-accent-pink" />
           <span class="flex-1">{{ cmd.label }}</span>
-          <span class="text-xs text-subtle">{{ cmd.hint }}</span>
+          <span class="text-xs text-muted">{{ cmd.hint }}</span>
         </button>
       </li>
     </ul>
+   </div>
   </dialog>
 </template>
 
 <style scoped>
 dialog {
   margin: 10vh auto auto;
-}
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
 }
 </style>

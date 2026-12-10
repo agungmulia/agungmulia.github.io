@@ -6,6 +6,8 @@ import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useLocale } from '../composables/useLocale'
 import { useTheme } from '../composables/useTheme'
+import { scrollToSection } from '../composables/scrollToSection'
+import { spot } from '../composables/glassTilt'
 
 const { t } = useI18n()
 const { navLinks } = useContent()
@@ -16,7 +18,7 @@ const active = ref('home')
 
 function scrollTo(id) {
   open.value = false
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  scrollToSection(id)
 }
 
 let observer
@@ -38,70 +40,74 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-50 border-b border-line/5 bg-ink/70 backdrop-blur-lg">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <button class="font-display text-lg font-semibold text-heading" @click="scrollTo('home')">
-        {{ profile.firstName }}<span class="text-accent-pink">{{ profile.lastName }}</span>
-      </button>
+  <header class="glass-card glass-dense glass-fixed inset-x-0 top-0 z-50" @pointermove="spot">
+    <div class="glass-card-content mx-auto max-w-6xl">
+      <nav class="flex items-center justify-between px-6 py-4">
+        <button class="font-display text-lg font-semibold text-heading" @click="scrollTo('home')">
+          {{ profile.firstName }}<span class="text-accent-pink">{{ profile.lastName }}</span>
+        </button>
 
-      <ul class="hidden items-center gap-8 text-sm text-body sm:flex">
-        <li v-for="link in navLinks" :key="link.id">
+        <ul class="hidden items-center gap-1 text-sm sm:flex">
+          <li v-for="link in navLinks" :key="link.id">
+            <button
+              class="rounded-full px-3.5 py-1.5 transition"
+              :class="active === link.id ? 'glass-chip text-heading' : 'text-body hover:text-heading'"
+              :aria-current="active === link.id ? 'true' : undefined"
+              @click="scrollTo(link.id)"
+            >
+              {{ link.name }}
+            </button>
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-2">
           <button
-            class="transition hover:text-heading"
-            :class="{ 'text-heading': active === link.id }"
-            @click="scrollTo(link.id)"
+            class="rounded-full p-2 text-body transition hover:bg-chip/10 hover:text-heading"
+            data-theme-toggle
+            :aria-label="t('navbar.toggleTheme')"
+            @click="toggleTheme"
           >
+            <Sun v-if="theme === 'dark'" :size="18" />
+            <Moon v-else :size="18" />
+          </button>
+
+          <button
+            class="flex items-center gap-1 rounded-full p-2 text-xs font-medium uppercase text-body transition hover:bg-chip/10 hover:text-heading"
+            :aria-label="t('navbar.switchLanguage')"
+            @click="toggleLocale"
+          >
+            <Languages :size="18" />
+            {{ locale }}
+          </button>
+
+          <button
+            class="hidden rounded-full border border-accent-pink/40 px-4 py-1.5 text-sm text-accent-text transition hover:bg-pink-600 hover:text-white sm:block"
+            @click="scrollTo('contact')"
+          >
+            {{ t('navbar.sayHi') }}
+          </button>
+
+          <button class="p-2 sm:hidden" :aria-label="t('navbar.toggleMenu')" @click="open = !open">
+            <span
+              class="block h-0.5 w-6 bg-heading transition"
+              :class="{ 'translate-y-1.5 rotate-45': open }"
+            />
+            <span class="my-1 block h-0.5 w-6 bg-heading transition" :class="{ 'opacity-0': open }" />
+            <span
+              class="block h-0.5 w-6 bg-heading transition"
+              :class="{ '-translate-y-1.5 -rotate-45': open }"
+            />
+          </button>
+        </div>
+      </nav>
+
+      <ul v-if="open" class="space-y-1 border-t border-line/10 px-6 py-3 sm:hidden">
+        <li v-for="link in navLinks" :key="link.id">
+          <button class="block w-full py-2 text-left text-body" @click="scrollTo(link.id)">
             {{ link.name }}
           </button>
         </li>
       </ul>
-
-      <div class="flex items-center gap-3">
-        <button
-          class="rounded-full p-2 text-subtle transition hover:bg-chip/10 hover:text-heading"
-          :aria-label="t('navbar.toggleTheme')"
-          @click="toggleTheme"
-        >
-          <Sun v-if="theme === 'dark'" :size="18" />
-          <Moon v-else :size="18" />
-        </button>
-
-        <button
-          class="flex items-center gap-1 rounded-full p-2 text-xs font-medium uppercase text-subtle transition hover:bg-chip/10 hover:text-heading"
-          :aria-label="t('navbar.switchLanguage')"
-          @click="toggleLocale"
-        >
-          <Languages :size="18" />
-          {{ locale }}
-        </button>
-
-        <button
-          class="hidden rounded-full border border-accent-pink/40 px-4 py-1.5 text-sm text-accent-pink transition hover:bg-accent-pink hover:text-white sm:block"
-          @click="scrollTo('contact')"
-        >
-          {{ t('navbar.sayHi') }}
-        </button>
-
-        <button class="sm:hidden" :aria-label="t('navbar.toggleMenu')" @click="open = !open">
-          <span
-            class="block h-0.5 w-6 bg-heading transition"
-            :class="{ 'translate-y-1.5 rotate-45': open }"
-          />
-          <span class="my-1 block h-0.5 w-6 bg-heading transition" :class="{ 'opacity-0': open }" />
-          <span
-            class="block h-0.5 w-6 bg-heading transition"
-            :class="{ '-translate-y-1.5 -rotate-45': open }"
-          />
-        </button>
-      </div>
-    </nav>
-
-    <ul v-if="open" class="space-y-1 border-t border-line/5 bg-ink px-6 py-4 sm:hidden">
-      <li v-for="link in navLinks" :key="link.id">
-        <button class="block w-full py-2 text-left text-body" @click="scrollTo(link.id)">
-          {{ link.name }}
-        </button>
-      </li>
-    </ul>
+    </div>
   </header>
 </template>

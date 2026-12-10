@@ -10,12 +10,12 @@ const { isOpen, close } = useCvPreview()
 </script>
 
 <template>
-  <Modal :open="isOpen" panel-class="max-w-2xl" @close="close">
-    <h3 class="pr-8 font-display text-xl font-semibold text-heading">{{ t('cv.title') }}</h3>
-    <div class="mt-4 overflow-hidden rounded-xl border border-line/10 bg-ink">
-      <iframe :src="profile.cvUrl" :title="t('cv.iframeTitle')" class="h-[65vh] w-full"></iframe>
+  <Modal :open="isOpen" panel-class="max-w-3xl" :spot="false" fill @close="close">
+    <h3 class="shrink-0 pr-8 font-display text-xl font-semibold text-heading">{{ t('cv.title') }}</h3>
+    <div class="mt-4 min-h-0 flex-1 overflow-hidden rounded-xl border border-line/10 bg-ink">
+      <iframe :src="profile.cvUrl" :title="t('cv.iframeTitle')" class="h-full w-full"></iframe>
     </div>
-    <div class="mt-4 flex flex-wrap gap-3">
+    <div class="mt-4 flex shrink-0 flex-wrap gap-3">
       <a
         :href="profile.cvUrl"
         download

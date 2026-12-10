@@ -17,7 +17,6 @@ export function useContent() {
       id,
       title: t(`services.${id}.title`),
       summary: t(`services.${id}.summary`),
-      detail: t(`services.${id}.detail`),
       points: list(`services.${id}.points`),
     }))
   })

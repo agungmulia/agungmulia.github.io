@@ -1,8 +1,10 @@
 <script setup>
 import { computed } from 'vue'
-import { Mail, MessageCircle, ArrowRight, Code2, Briefcase, Camera } from '@lucide/vue'
+import { Mail } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { profile } from '../data/portfolio'
+import { brandIcons } from './brandIcons'
+import { tilt, resetTilt } from '../composables/glassTilt'
 
 const { t } = useI18n()
 
@@ -19,65 +21,69 @@ const contactMethods = computed(() => [
     value: profile.whatsapp,
     href: profile.whatsappUrl,
     cta: t('contact.whatsappCta'),
-    icon: MessageCircle,
+    icon: brandIcons.WhatsApp,
   },
 ])
-
-const socialIcons = {
-  GitHub: Code2,
-  LinkedIn: Briefcase,
-  Instagram: Camera,
-}
 </script>
 
 <template>
-  <footer id="contact" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
-    <div data-reveal class="text-center">
-      <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
-        {{ t('contact.title') }} <span class="text-accent-pink">{{ t('contact.accent') }}</span>
-      </h2>
-      <p class="mx-auto mt-4 max-w-md text-muted">
-        {{ t('contact.subtitle') }}
-      </p>
-    </div>
+  <footer id="contact" class="relative flex min-h-[calc(100dvh-4.125rem)] flex-col overflow-hidden">
+    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:py-20">
+      <div data-reveal class="text-center">
+        <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
+          {{ t('contact.title') }} <span class="text-accent-pink">{{ t('contact.accent') }}</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-md text-muted">
+          {{ t('contact.subtitle') }}
+        </p>
+      </div>
 
-    <div data-reveal class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
-      <a
-        v-for="method in contactMethods"
-        :key="method.name"
-        :href="method.href"
-        target="_blank"
-        rel="noopener"
-        class="group rounded-2xl border border-line/10 bg-panel/60 p-5 transition hover:border-accent-pink/40 sm:p-6"
-      >
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-pink/15 text-accent-pink"
-        >
-          <component :is="method.icon" :size="18" />
-        </div>
-        <p class="mt-4 text-xs uppercase tracking-widest text-subtle">{{ method.name }}</p>
-        <p class="mt-1 break-all text-base text-heading sm:text-lg">{{ method.value }}</p>
-        <span class="mt-4 flex items-center gap-1 text-sm text-accent-pink">
-          {{ method.cta }}
-          <ArrowRight :size="14" class="transition group-hover:translate-x-1" />
-        </span>
-      </a>
-    </div>
-
-    <div class="mt-10 flex flex-col items-center gap-6 border-t border-line/10 pt-8 sm:mt-16 sm:flex-row sm:justify-between">
-      <p class="text-sm text-subtle">© {{ new Date().getFullYear() }} {{ profile.fullName }}</p>
-      <div class="flex gap-5 text-sm text-muted">
+      <div class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
         <a
-          v-for="social in profile.socials"
-          :key="social.name"
-          :href="social.url"
+          v-for="method in contactMethods"
+          :key="method.name"
+          :href="method.href"
           target="_blank"
           rel="noopener"
-          class="flex items-center gap-1.5 transition hover:text-heading"
+          data-reveal
+          class="glass-card group block rounded-3xl p-4 sm:p-6"
+          @pointermove="tilt"
+          @pointerleave="resetTilt"
         >
-          <component :is="socialIcons[social.name]" :size="15" />
-          {{ social.name }}
+          <div class="glass-card-content flex items-center gap-3 sm:gap-5">
+            <span class="glass-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-accent-text sm:h-14 sm:w-14">
+              <component :is="method.icon" :size="20" />
+            </span>
+            <div class="min-w-0">
+              <p class="glass-chip inline-block rounded-full px-2.5 py-0.5 text-xs text-body">{{ method.name }}</p>
+              <p class="mt-1.5 break-words text-sm text-heading sm:text-lg">{{ method.value }}</p>
+              <span class="mt-2 inline-block text-sm font-medium text-accent-text underline-offset-4 group-hover:underline">
+                {{ method.cta }}
+              </span>
+            </div>
+          </div>
         </a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-6xl px-6">
+      <div
+        class="flex flex-col items-center gap-3 border-t border-line/10 pb-20 pt-6 sm:flex-row sm:justify-between 2xl:pb-6"
+      >
+        <p class="text-sm text-subtle">© {{ new Date().getFullYear() }} {{ profile.fullName }}</p>
+        <div class="flex gap-5 text-sm text-muted">
+          <a
+            v-for="social in profile.socials"
+            :key="social.name"
+            :href="social.url"
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-2 py-2 transition hover:text-heading"
+          >
+            <component :is="brandIcons[social.name]" :size="18" />
+            {{ social.name }}
+          </a>
+        </div>
       </div>
     </div>
   </footer>

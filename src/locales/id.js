@@ -15,11 +15,12 @@ export default {
   },
   common: {
     close: 'Tutup',
+    details: 'Detail',
     backToTop: 'Kembali ke atas',
   },
   profile: {
     tagline:
-      'Software engineer full-stack dengan 4 tahun pengalaman profesional membangun layanan backend yang skalabel, integrasi e-commerce, dan frontend yang responsif. Mahir dalam Node.js, TypeScript, React, Vue, Docker, dan arsitektur microservices — menghadirkan sistem produksi untuk platform SaaS, e-commerce, dan berbasis AI di perusahaan-perusahaan Singapura dan Indonesia.',
+      'Software engineer full-stack dengan 4 tahun pengalaman profesional membangun layanan backend yang skalabel, integrasi e-commerce, dan frontend yang responsif. Mahir dalam Node.js, TypeScript, React, Vue, Docker, dan arsitektur microservices, menghadirkan sistem produksi untuk platform SaaS, e-commerce, dan berbasis AI di perusahaan-perusahaan Singapura dan Indonesia.',
   },
   hero: {
     greeting: 'Halo, saya',
@@ -39,39 +40,33 @@ export default {
   },
   services: {
     backend: {
-      title: 'Backend & Microservices',
-      summary: 'Layanan andal dan teruji yang skalabel mengikuti volume pesanan dan event.',
-      detail:
-        'Saya merancang microservices berbasis event dengan Node.js, NestJS, Docker, dan RabbitMQ — termasuk integrasi Shopee, Shopify, dan TikTok Shop yang menangani ribuan event pesanan setiap hari.',
+      title: 'Pengembangan Backend',
+      summary: 'Membangun dan merawat layanan backend, API, dan integrasi yang mendukung aplikasi bisnis.',
       points: [
-        'REST API dengan Node.js, NestJS, Laravel, Spring Boot',
-        'Lapisan data MongoDB, MySQL, PostgreSQL',
-        'Containerisasi Docker dan pipeline CI/CD',
-        'Messaging RabbitMQ, logika retry, dan dead-letter queue',
+        'Node.js, NestJS, dan REST API',
+        'PostgreSQL, MySQL, dan MongoDB',
+        'RabbitMQ, Docker, dan CI/CD',
+        'Integrasi pihak ketiga dan sistem berbasis event',
       ],
     },
     frontend: {
-      title: 'Rekayasa Frontend',
-      summary: 'Antarmuka yang presisi dan berperforma tinggi, dari Figma hingga produksi.',
-      detail:
-        'Saya membangun frontend responsif dengan Vue, Nuxt, React, dan Next, mengubah desain menjadi pustaka komponen yang dapat dipakai ulang sehingga pengerjaan fitur baru lebih cepat.',
+      title: 'Pengembangan Frontend',
+      summary: 'Mengubah desain dan kebutuhan produk menjadi aplikasi web yang responsif dan mudah dirawat.',
       points: [
-        'Vue 2/3, Nuxt 3, React, Next.js',
-        'Design system dengan Tailwind CSS',
-        'Serah terima Figma ke komponen',
-        'Pustaka komponen dan pola bersama',
+        'Vue.js, Nuxt, React, dan Next.js',
+        'JavaScript dan TypeScript',
+        'Tailwind CSS dan arsitektur komponen',
+        'Implementasi desain Figma ke frontend',
       ],
     },
     ai: {
-      title: 'Rekayasa Berbantuan AI',
-      summary: 'Memanfaatkan perangkat AI untuk menghasilkan kode yang bersih dan mudah dirawat dengan lebih cepat.',
-      detail:
-        'Saya mengintegrasikan kemampuan LLM ke dalam fitur produksi dan memakai alur kerja berbantuan AI untuk mengotomatiskan pekerjaan berulang tanpa mengorbankan kualitas kode.',
+      title: 'AI & Otomasi',
+      summary: 'Memakai perangkat AI dan otomasi untuk mempercepat pengembangan dan membangun fitur produk yang lebih cerdas.',
       points: [
-        'Claude Code, Codex, Windsurf',
-        'Otomasi n8n dan pipeline alur kerja',
-        'Integrasi Ollama dan LLM open-source',
-        'Code review dan implementasi yang dipercepat AI',
+        'Claude Code, Codex, dan Windsurf',
+        'Alur kerja dan integrasi n8n',
+        'Integrasi LLM dengan Ollama',
+        'Pengembangan dan code review berbantuan AI',
       ],
     },
   },
@@ -180,6 +175,7 @@ export default {
   projects: {
     title: 'Proyek',
     accent: 'Terbaru',
+    visit: 'Lihat proyek',
     descriptions: {
       numpak:
         'Pembangunan ulang proyek Atma Jaya Rental saya sebelumnya dengan stack dan versi terbaru: aplikasi web Nuxt 4 dalam bahasa Inggris dan Indonesia, API NestJS, dan monorepo Turborepo. Pelanggan memesan mobil dengan atau tanpa sopir, sementara sopir dan admin punya area masing-masing.',
@@ -190,6 +186,9 @@ export default {
       chatbot: 'Chatbot yang sadar lokasi, dibangun di atas Ollama dan OpenWebUI, terintegrasi dengan Google Maps.',
       kartini: 'Sistem absensi berbasis web untuk SMK Kartini Batam — sekaligus skripsi saya.',
       messenger: 'Chatbot yang berinteraksi dengan pengguna dan menghitung jumlah hari menuju tanggal lahir tertentu.',
+      'rental-web': 'Frontend web untuk sistem rental mobil Atma Jaya Rental, dibangun dengan Vue 3 dan Tailwind.',
+      'rental-api': 'Backend REST untuk sistem Atma Jaya Rental, dibangun dengan Laravel 9.',
+      'rental-mobile': 'Aplikasi mobile untuk sistem Atma Jaya Rental, dibangun dengan Java.',
       'navier-stokes': 'Simulasi dan pemodelan masalah lid-driven cavity dengan Python.',
     },
   },

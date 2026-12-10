@@ -2,10 +2,15 @@
 import { ref, watch } from 'vue'
 import { X } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
+import { spot as moveSpot } from '../composables/glassTilt'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   panelClass: { type: String, default: 'max-w-lg' },
+  // Light spot that follows the pointer; off where the content (a PDF) takes the pointer.
+  spot: { type: Boolean, default: true },
+  // Fill the viewport height; the slot lays itself out and scrolls only what it needs to.
+  fill: { type: Boolean, default: false },
 })
 const emit = defineEmits(['close'])
 
@@ -28,26 +33,29 @@ function onBackdropClick(event) {
 <template>
   <dialog
     ref="dialog"
-    class="w-full rounded-2xl border border-line/10 bg-panel p-0 text-body backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+    class="w-[calc(100%-1.5rem)] overflow-visible bg-transparent p-0 text-body backdrop:backdrop-blur-sm"
     :class="panelClass"
     @click="onBackdropClick"
     @close="emit('close')"
   >
-    <div class="relative max-h-[80vh] overflow-y-auto p-8">
-      <button
-        class="absolute right-6 top-6 text-subtle transition hover:text-heading"
-        :aria-label="t('common.close')"
-        @click="emit('close')"
+    <div
+      class="glass-card glass-dense rounded-3xl"
+      :class="{ 'glass-static': !spot }"
+      @pointermove="spot && moveSpot($event)"
+    >
+      <div
+        class="glass-card-content relative p-5 sm:p-8"
+        :class="fill ? 'flex h-[90dvh] flex-col overflow-hidden' : 'max-h-[80vh] overflow-y-auto'"
       >
-        <X :size="20" />
-      </button>
-      <slot />
+        <button
+          class="absolute right-4 top-4 sm:right-6 sm:top-6 text-body transition hover:text-accent-text"
+          :aria-label="t('common.close')"
+          @click="emit('close')"
+        >
+          <X :size="20" />
+        </button>
+        <slot />
+      </div>
     </div>
   </dialog>
 </template>
-
-<style scoped>
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
-}
-</style>

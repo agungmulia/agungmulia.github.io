@@ -24,31 +24,20 @@ export default {
         chip: themedColor('--color-chip'),
         accent: {
           pink: '#ec4899',
+          text: themedColor('--color-accent-text'),
         },
       },
       fontFamily: {
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
       },
-      backgroundImage: {
-        'grid-fade':
-          'linear-gradient(to bottom, transparent, rgb(var(--color-ink))), linear-gradient(90deg, rgb(var(--color-line) / 0.06) 1px, transparent 1px), linear-gradient(rgb(var(--color-line) / 0.06) 1px, transparent 1px)',
-      },
-      backgroundSize: {
-        grid: '100% 100%, 42px 42px, 42px 42px',
-      },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0) rotate(-1deg)' },
-          '50%': { transform: 'translateY(-14px) rotate(1deg)' },
-        },
         breathe: {
           '0%, 100%': { transform: 'scale(1)', opacity: 0.9 },
           '50%': { transform: 'scale(1.08)', opacity: 1 },
         },
       },
       animation: {
-        float: 'float 6s ease-in-out infinite',
         breathe: 'breathe 5s ease-in-out infinite',
       },
     },

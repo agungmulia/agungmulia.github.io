@@ -1,8 +1,9 @@
 import { onMounted, onUnmounted } from 'vue'
 
 /**
- * Adds `.in-view` to any element with a `data-reveal` attribute once it
- * scrolls into the viewport. Pair with the `[data-reveal]` CSS in style.css.
+ * Adds `.in-view` to any element with a `data-reveal` attribute while it is on screen, and
+ * removes it once it leaves, so the animation replays on every pass.
+ * Pair with the `[data-reveal]` CSS in style.css.
  */
 export function useReveal() {
   let observer
@@ -11,13 +12,10 @@ export function useReveal() {
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view')
-            observer.unobserve(entry.target)
-          }
+          entry.target.classList.toggle('in-view', entry.isIntersecting)
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: '0px 0px -10% 0px' },
     )
 
     document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
