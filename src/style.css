@@ -266,3 +266,21 @@ html[data-intro] .intro-nav {
     transform: translateY(-100%);
   }
 }
+
+/* Caret that follows the typed name: solid while typing, then blinks a few times. */
+.type-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: currentColor;
+}
+.type-caret.is-done {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}

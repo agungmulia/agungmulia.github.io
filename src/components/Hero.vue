@@ -46,6 +46,28 @@ function animateCount(index, target, duration = 1200) {
   requestAnimationFrame(tick)
 }
 
+// Types the name out once the heading has come in.
+const displayName = `${profile.firstName} ${profile.lastName}`
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const typed = ref(reduceMotion ? displayName : '')
+const typing = ref(!reduceMotion)
+let typeTimer
+
+function typeName(index = 0) {
+  typed.value = displayName.slice(0, index)
+  if (index < displayName.length) {
+    typeTimer = setTimeout(() => typeName(index + 1), 80 + Math.random() * 70)
+  } else {
+    // Let the caret blink a few times, then it goes away.
+    typeTimer = setTimeout(() => (typing.value = false), 2600)
+  }
+}
+
+onMounted(() => {
+  if (!reduceMotion) typeTimer = setTimeout(typeName, introActive ? 1700 : 400)
+})
+onUnmounted(() => clearTimeout(typeTimer))
+
 const statsRow = ref(null)
 let statsObserver
 
@@ -93,7 +115,13 @@ function resetTilt(event) {
           </p>
           <h1 style="--d: 0.95s" class="intro-item font-display text-4xl font-semibold leading-[1.1] text-heading sm:text-6xl lg:text-7xl">
             {{ t('hero.greeting') }}
-            <span class="text-accent-pink">{{ profile.fullName }}</span>
+            <!-- The full name is laid out invisibly so the heading never changes size while it types. -->
+            <span class="grid text-accent-pink">
+              <span class="invisible col-start-1 row-start-1">{{ displayName }}</span>
+              <span class="col-start-1 row-start-1" aria-hidden="true">
+                {{ typed }}<span v-if="typing" class="type-caret" :class="{ 'is-done': typed.length === displayName.length }" />
+              </span>
+            </span>
           </h1>
           <p style="--d: 1.4s" class="intro-item mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted md:mx-0">
             {{ t('profile.tagline') }}

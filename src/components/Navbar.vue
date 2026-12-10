@@ -84,8 +84,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="intro-nav glass-card glass-dense glass-fixed inset-x-0 top-0 z-50">
-    <div class="glass-card-content mx-auto max-w-6xl">
+  <header
+    class="intro-nav glass-card glass-dense glass-fixed inset-x-0 top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-6xl rounded-2xl"
+  >
+    <div class="glass-card-content">
       <nav class="flex items-center justify-between px-6 py-4">
         <button class="font-display text-lg font-semibold text-heading" @click="scrollTo('home')">
           {{ profile.firstName }}<span class="text-accent-pink">{{ profile.lastName }}</span>
