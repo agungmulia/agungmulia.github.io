@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Sun, Moon, Languages } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { profile } from '../data/portfolio'
@@ -20,8 +20,50 @@ function scrollTo(id) {
   scrollToSection(id)
 }
 
+// The droplet: one glass blob that flows to the active link. Its two edges travel on different
+// curves (the leading edge runs ahead, the trailing edge catches up), so it stretches mid-move
+// and then settles like a drop of water.
+const list = ref(null)
+const drop = ref(null)
+const edges = ref({ left: 0, right: 0 })
+const direction = ref('right')
+const ready = ref(false)
+const activeIndex = computed(() => navLinks.value.findIndex((link) => link.id === active.value))
+
+function place() {
+  const ul = list.value
+  const button = ul?.querySelectorAll('button')[activeIndex.value]
+  if (!button || !ul.offsetWidth) return
+  edges.value = {
+    left: button.offsetLeft,
+    right: ul.offsetWidth - button.offsetLeft - button.offsetWidth,
+  }
+}
+
+watch(activeIndex, (now, before) => {
+  direction.value = now > before ? 'right' : 'left'
+  place()
+  // The drop squashes a little as it lands.
+  drop.value?.animate(
+    [
+      { transform: 'scale(1, 1)' },
+      { transform: 'scale(1.04, 0.8)', offset: 0.35 },
+      { transform: 'scale(0.98, 1.08)', offset: 0.7 },
+      { transform: 'scale(1, 1)' },
+    ],
+    { duration: 650, easing: 'ease-out' },
+  )
+})
+
 let observer
+let resizeObserver
 onMounted(() => {
+  // Place it without animating, then let later moves flow.
+  place()
+  requestAnimationFrame(() => (ready.value = true))
+  resizeObserver = new ResizeObserver(place)
+  resizeObserver.observe(list.value)
+
   const sections = navLinks.value
     .map((link) => document.getElementById(link.id))
     .filter(Boolean)
@@ -35,7 +77,10 @@ onMounted(() => {
   )
   sections.forEach((section) => observer.observe(section))
 })
-onUnmounted(() => observer?.disconnect())
+onUnmounted(() => {
+  observer?.disconnect()
+  resizeObserver?.disconnect()
+})
 </script>
 
 <template>
@@ -46,11 +91,18 @@ onUnmounted(() => observer?.disconnect())
           {{ profile.firstName }}<span class="text-accent-pink">{{ profile.lastName }}</span>
         </button>
 
-        <ul class="hidden items-center gap-1 text-sm sm:flex">
+        <ul ref="list" class="relative hidden items-center gap-1 text-sm sm:flex">
+          <span
+            ref="drop"
+            class="nav-drop glass-chip rounded-full"
+            :class="[ready && 'is-ready', `to-${direction}`]"
+            :style="{ '--l': `${edges.left}px`, '--r': `${edges.right}px` }"
+            aria-hidden="true"
+          />
           <li v-for="link in navLinks" :key="link.id">
             <button
-              class="rounded-full px-3.5 py-1.5 transition"
-              :class="active === link.id ? 'glass-chip text-heading' : 'text-body hover:text-heading'"
+              class="relative rounded-full px-3.5 py-1.5 transition-colors"
+              :class="active === link.id ? 'text-heading' : 'text-body hover:text-heading'"
               :aria-current="active === link.id ? 'true' : undefined"
               @click="scrollTo(link.id)"
             >
@@ -110,3 +162,33 @@ onUnmounted(() => observer?.disconnect())
     </div>
   </header>
 </template>
+
+<style scoped>
+.nav-drop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--l);
+  right: var(--r);
+  pointer-events: none;
+}
+
+/* The leading edge overshoots and springs back; the trailing edge follows a beat later on a
+   slower curve. The gap between the two is the stretch. */
+.nav-drop.is-ready.to-right {
+  transition:
+    right 0.55s cubic-bezier(0.34, 1.45, 0.64, 1),
+    left 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.07s;
+}
+.nav-drop.is-ready.to-left {
+  transition:
+    left 0.55s cubic-bezier(0.34, 1.45, 0.64, 1),
+    right 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.07s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop.is-ready {
+    transition: none;
+  }
+}
+</style>
