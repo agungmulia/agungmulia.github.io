@@ -126,9 +126,19 @@ export const experience = [
 ]
 
 export const education = [
-  { id: 'uajy', school: 'Universitas Atma Jaya Yogyakarta', image: 'uajy.png', year: '2019 — 2023' },
-  { id: 'kartini', school: 'Kartini Vocational High School', image: 'kartini.png', year: '2016 — 2019' },
-]
+  {
+    id: "uajy",
+    school: "Universitas Atma Jaya Yogyakarta",
+    image: "uajy.png",
+    year: "2019 - 2023",
+  },
+  {
+    id: "kartini",
+    school: "Kartini Vocational High School",
+    image: "kartini.png",
+    year: "2016 - 2019",
+  },
+];
 
 export const navLinks = [
   { id: 'home' },

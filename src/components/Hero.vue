@@ -6,6 +6,7 @@ import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
 import { scrollToSection as scrollTo } from '../composables/scrollToSection'
+import { introActive } from '../composables/intro'
 
 const ThreeBackground = defineAsyncComponent(() => import('./ThreeBackground.vue'))
 
@@ -51,9 +52,12 @@ onMounted(() => {
   statsObserver = new IntersectionObserver(
     (entries) => {
       if (!entries[0].isIntersecting) return
-      parsedStats.value.forEach((parsed, index) => {
-        if (parsed) animateCount(index, parsed.target)
-      })
+      // During the intro the stats appear at ~2.2s; count from then.
+      setTimeout(() => {
+        parsedStats.value.forEach((parsed, index) => {
+          if (parsed) animateCount(index, parsed.target)
+        })
+      }, introActive ? 2300 : 0)
       statsObserver.disconnect()
     },
     { threshold: 0.4 },
@@ -81,20 +85,20 @@ function resetTilt(event) {
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
       <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12">
-        <div data-reveal class="text-center md:col-span-7 md:text-left">
-          <p class="mb-5 text-sm">
+        <div class="text-center md:col-span-7 md:text-left">
+          <p class="intro-item mb-5 text-sm" style="--d: 0.6s">
             <span class="font-medium text-accent-text">{{ profile.role }}</span>
             <span class="mt-1 block text-subtle sm:mt-0 sm:ml-1 sm:inline"><span class="hidden sm:inline">· </span>{{ profile.location }}</span>
           </p>
-          <h1 class="font-display text-4xl font-semibold leading-[1.1] text-heading sm:text-6xl lg:text-7xl">
+          <h1 style="--d: 0.95s" class="intro-item font-display text-4xl font-semibold leading-[1.1] text-heading sm:text-6xl lg:text-7xl">
             {{ t('hero.greeting') }}
             <span class="text-accent-pink">{{ profile.fullName }}</span>
           </h1>
-          <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted md:mx-0">
+          <p style="--d: 1.4s" class="intro-item mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted md:mx-0">
             {{ t('profile.tagline') }}
           </p>
 
-          <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div style="--d: 1.8s" class="intro-item mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <button
               class="rounded-lg bg-pink-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-pink-700"
               @click="scrollTo('contact')"
@@ -113,15 +117,15 @@ function resetTilt(event) {
           </div>
         </div>
 
-        <div data-reveal class="relative mx-auto flex max-w-xs justify-center md:col-span-5 md:max-w-md">
-          <div class="absolute inset-0 m-auto h-44 w-44 rounded-full bg-accent-pink/25 blur-3xl sm:h-64 sm:w-64 md:h-80 md:w-80" />
+        <div class="relative mx-auto flex max-w-xs justify-center md:col-span-5 md:max-w-md">
+          <div style="--d: 1s" class="intro-item absolute inset-0 m-auto h-44 w-44 rounded-full bg-accent-pink/25 blur-3xl sm:h-64 sm:w-64 md:h-80 md:w-80" />
           <img
             :src="`./img/${profile.heroImage}`"
             :alt="t('hero.imageAlt')"
             width="1277"
             height="1232"
             fetchpriority="high"
-            class="relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
+            style="--d: 1.2s" class="intro-item relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
             @pointermove="tilt"
             @pointerleave="resetTilt"
           />
@@ -132,7 +136,7 @@ function resetTilt(event) {
         ref="statsRow"
         class="mt-12 grid grid-cols-3 gap-4 border-t border-line/10 pt-8 text-center sm:gap-6 md:mt-14 md:text-left"
       >
-        <div v-for="(stat, index) in stats" :key="stat.id">
+        <div v-for="(stat, index) in stats" :key="stat.id" class="intro-item" :style="{ '--d': `${2.2 + index * 0.15}s` }">
           <p class="font-display text-xl font-semibold tabular-nums text-heading sm:text-3xl">
             {{ displayValue(stat, index) }}
           </p>

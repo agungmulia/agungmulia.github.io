@@ -142,7 +142,7 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <template>
   <button
-    class="glass-card glass-fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs text-body hover:text-heading sm:flex"
+    style="--d: 3s" class="intro-item glass-card glass-fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs text-body hover:text-heading sm:flex"
     :aria-label="t('palette.open')"
     @click="openPalette"
   >
