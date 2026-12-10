@@ -76,28 +76,18 @@ function resetTilt(event) {
         target="_blank"
         rel="noopener"
         data-reveal
-        class="group overflow-hidden rounded-xl border border-line/10 bg-panel/60 transition-shadow hover:shadow-xl hover:shadow-black/20"
+        class="group flex flex-col rounded-xl border border-line/10 bg-panel/60 p-5 transition-shadow hover:shadow-xl hover:shadow-black/20"
         style="transition: transform 0.15s ease"
         @pointermove="tilt"
         @pointerleave="resetTilt"
       >
-        <div v-if="project.image" class="aspect-video overflow-hidden bg-chip/5">
-          <img
-            :src="`./img/${project.image}`"
-            :alt="project.title"
-            width="640"
-            height="360"
-            loading="lazy"
-            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-        </div>
-        <div class="p-5 text-center sm:text-left">
+        <div class="flex flex-1 flex-col text-center sm:text-left">
           <div class="flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
             <h3 class="font-display text-base font-semibold text-heading">{{ project.title }}</h3>
             <span class="shrink-0 text-xs text-subtle">{{ project.year }}</span>
           </div>
-          <p v-if="project.description" class="mt-2 line-clamp-3 text-sm text-muted">{{ project.description }}</p>
-          <ul class="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
+          <p class="mt-2 line-clamp-3 text-sm text-muted">{{ project.description }}</p>
+          <ul class="mt-auto flex flex-wrap justify-center gap-2 pt-4 sm:justify-start">
             <li v-for="tag in project.tags" :key="tag" class="rounded-md bg-chip/5 px-2.5 py-1 text-xs text-muted">
               {{ tag }}
             </li>
