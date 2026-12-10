@@ -1,10 +1,15 @@
 <script setup>
-import { Terminal, Monitor, Server, Database, Cloud, Bot, Languages } from '@lucide/vue'
+import { computed } from 'vue'
+import { Terminal, Monitor, Server, Database, Cloud, Workflow } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '../composables/useContent'
 
 const { t } = useI18n()
 const { skills } = useContent()
+
+// Spoken languages aren't tools, so they sit below the grid instead of in a seventh card.
+const tools = computed(() => skills.value.filter((group) => group.id !== 'languages'))
+const spoken = computed(() => skills.value.find((group) => group.id === 'languages'))
 
 const icons = {
   programming: Terminal,
@@ -12,8 +17,7 @@ const icons = {
   backend: Server,
   database: Database,
   devops: Cloud,
-  ai: Bot,
-  languages: Languages,
+  ai: Workflow,
 }
 
 function tilt(event) {
@@ -53,21 +57,21 @@ function resetTilt(event) {
 
       <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         <div
-          v-for="group in skills"
+          v-for="group in tools"
           :key="group.id"
           data-reveal
-          class="glass-card rounded-2xl p-6"
+          class="glass-card rounded-2xl p-6 text-center md:text-left"
           @pointermove="tilt"
           @pointerleave="resetTilt"
         >
           <div class="glass-card-content">
             <h3
-              class="flex items-center gap-2 font-display text-base font-semibold text-accent-pink"
+              class="flex items-center justify-center gap-2 font-display text-base font-semibold text-accent-pink md:justify-start"
             >
               <component :is="icons[group.id]" :size="16" />
               {{ group.label }}
             </h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
+            <ul class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
               <li
                 v-for="item in group.items"
                 :key="item"
@@ -79,6 +83,11 @@ function resetTilt(event) {
           </div>
         </div>
       </div>
+
+      <p v-if="spoken" data-reveal class="mt-8 text-center text-sm text-muted">
+        <span class="font-medium text-heading">{{ spoken.label }}:</span>
+        {{ spoken.items.join(' · ') }}
+      </p>
     </div>
   </section>
 </template>

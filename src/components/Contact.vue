@@ -42,10 +42,10 @@ const contactMethods = computed(() => [
         :href="method.href"
         target="_blank"
         rel="noopener"
-        class="group rounded-2xl border border-line/10 bg-panel/60 p-5 transition hover:border-accent-pink/40 sm:p-6"
+        class="group rounded-xl border border-line/10 bg-panel/60 p-5 text-center transition hover:border-accent-pink/40 sm:p-6 sm:text-left"
       >
         <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-pink/15 text-accent-pink"
+          class="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-accent-pink/15 text-accent-pink sm:mx-0"
         >
           <component :is="method.icon" :size="18" />
         </div>
@@ -64,7 +64,7 @@ const contactMethods = computed(() => [
           :href="social.url"
           target="_blank"
           rel="noopener"
-          class="transition hover:text-heading"
+          class="py-2 transition hover:text-heading"
         >
           {{ social.name }}
         </a>

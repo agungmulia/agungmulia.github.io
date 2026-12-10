@@ -8,16 +8,6 @@ import Modal from './Modal.vue'
 const { t } = useI18n()
 const { experience, education } = useContent()
 
-function initials(name) {
-  const words = name.replace(/\(.*?\)/g, '').trim().split(/\s+/)
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
-  return words
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase()
-}
-
 // Only the id is stored so the open modal re-renders when the locale changes.
 const selectedRef = ref(null)
 
@@ -49,47 +39,35 @@ function close() {
       </h2>
 
       <div class="mt-10 sm:mt-16">
-        <h3
-          class="flex items-center gap-2 font-display text-lg font-semibold text-accent-pink"
-        >
+        <h3 class="flex items-center justify-center gap-2 font-display text-lg font-semibold text-accent-pink md:justify-start">
           <Briefcase :size="16" /> {{ t('journey.experience') }}
         </h3>
-        <div class="mt-6 space-y-3 sm:space-y-4">
+        <div class="mt-4 border-t border-line/10">
           <button
             v-for="job in experience"
             :key="job.id"
             type="button"
             data-reveal
-            class="group flex w-full gap-3 rounded-2xl border border-line/10 bg-panel/60 p-4 text-left transition hover:-translate-y-1 hover:border-accent-pink/40 sm:gap-5 sm:p-6"
+            aria-haspopup="dialog"
+            class="group grid w-full gap-1 border-b border-line/10 px-2 py-6 text-center transition hover:bg-chip/5 md:grid-cols-[12rem_1fr_auto] md:gap-8 md:text-left"
             @click="openJob(job)"
           >
-            <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-pink/15 font-display text-xs font-semibold text-accent-pink sm:h-12 sm:w-12 sm:text-sm"
-            >
-              {{ initials(job.company) }}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                <p class="font-display text-base font-semibold text-heading sm:text-lg">{{ job.role }}</p>
-                <span class="shrink-0 rounded-md bg-chip/5 px-3 py-1 text-xs text-muted">
-                  {{ job.date }}
-                </span>
-              </div>
+            <span class="text-sm text-subtle md:pt-1">{{ job.date }}</span>
+            <div class="min-w-0">
+              <p class="font-display text-lg font-semibold text-heading">{{ job.role }}</p>
               <p class="text-sm font-medium text-accent-pink">{{ job.company }}</p>
-              <p class="mt-2 text-sm text-muted">{{ job.highlight }}</p>
+              <p class="mx-auto mt-2 max-w-xl text-sm text-muted md:mx-0">{{ job.highlight }}</p>
             </div>
             <Maximize2
               :size="16"
-              class="mt-1 shrink-0 self-start text-faint opacity-50 transition group-hover:opacity-100 sm:opacity-0"
+              class="mt-1.5 hidden shrink-0 text-faint opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
             />
           </button>
         </div>
       </div>
 
       <div class="mt-10 sm:mt-16">
-        <h3
-          class="flex items-center gap-2 font-display text-lg font-semibold text-accent-pink"
-        >
+        <h3 class="flex items-center justify-center gap-2 font-display text-lg font-semibold text-accent-pink md:justify-start">
           <GraduationCap :size="16" /> {{ t('journey.education') }}
         </h3>
         <div class="mt-6 grid gap-3 sm:gap-4 md:grid-cols-2">
@@ -98,13 +76,13 @@ function close() {
             :key="school.id"
             type="button"
             data-reveal
-            class="group flex w-full gap-3 rounded-2xl border border-line/10 bg-panel/60 p-4 text-left transition hover:-translate-y-1 hover:border-accent-pink/40 sm:gap-4 sm:p-6"
+            class="group flex w-full flex-col items-center gap-3 rounded-xl border border-line/10 bg-panel/60 p-5 text-center transition hover:-translate-y-1 hover:border-accent-pink/40 sm:flex-row sm:items-start sm:gap-4 sm:p-6 sm:text-left"
             @click="openSchool(school)"
           >
             <img
               :src="`./img/${school.image}`"
               :alt="school.school"
-              class="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-12 sm:w-12"
+              class="h-12 w-12 shrink-0 rounded-lg object-cover"
             />
             <div class="min-w-0 flex-1">
               <p class="font-display text-base font-semibold text-heading">{{ school.school }}</p>
@@ -114,7 +92,7 @@ function close() {
             </div>
             <Maximize2
               :size="16"
-              class="mt-1 shrink-0 self-start text-faint opacity-50 transition group-hover:opacity-100 sm:opacity-0"
+              class="mt-1 hidden shrink-0 text-faint opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
             />
           </button>
         </div>
@@ -130,10 +108,7 @@ function close() {
         <h3 class="mt-2 font-display text-2xl font-semibold text-heading">
           {{ selected.type === 'job' ? selected.role : selected.school }}
         </h3>
-        <p
-          class="text-sm font-medium"
-          :class="selected.type === 'job' ? 'text-accent-pink' : 'text-accent-pink'"
-        >
+        <p class="text-sm font-medium text-accent-pink">
           {{ selected.type === 'job' ? selected.company : selected.major }}
         </p>
         <p class="mt-1 text-xs text-subtle">{{ selected.date || selected.year }}</p>

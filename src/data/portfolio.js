@@ -37,6 +37,7 @@ export const skills = [
 export const projects = [
   {
     id: 'numpak',
+    featured: true,
     title: 'Numpak: Car Rental Platform',
     year: '2026',
     image: 'numpak-logo.svg',
@@ -45,6 +46,7 @@ export const projects = [
   },
   {
     id: 'uptodae',
+    featured: true,
     title: 'UpToDae: Payday Budgeting App',
     year: '2026',
     image: 'uptodae.jpg',

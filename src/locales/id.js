@@ -182,6 +182,7 @@ export default {
   projects: {
     title: 'Proyek',
     accent: 'Terbaru',
+    visit: 'Lihat proyek',
     descriptions: {
       numpak:
         'Pembangunan ulang proyek Atma Jaya Rental saya sebelumnya dengan stack dan versi terbaru: aplikasi web Nuxt 4 dalam bahasa Inggris dan Indonesia, API NestJS, dan monorepo Turborepo. Pelanggan memesan mobil dengan atau tanpa sopir, sementara sopir dan admin punya area masing-masing.',

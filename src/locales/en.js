@@ -181,6 +181,7 @@ export default {
   projects: {
     title: 'Recent',
     accent: 'Projects',
+    visit: 'View project',
     descriptions: {
       numpak:
         'A rebuild of my earlier Atma Jaya Rental project on the latest stack and versions: a Nuxt 4 web app in English and Indonesian, a NestJS API, and a Turborepo monorepo. Customers book cars with or without a driver, while drivers and admins get their own areas.',
