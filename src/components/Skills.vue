@@ -1,15 +1,10 @@
 <script setup>
-import { computed } from 'vue'
-import { Terminal, Monitor, Server, Database, Cloud, Workflow } from '@lucide/vue'
+import { Terminal, Monitor, Server, Database, Cloud, Bot, Languages } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '../composables/useContent'
 
 const { t } = useI18n()
 const { skills } = useContent()
-
-// Spoken languages aren't tools, so they sit below the grid instead of in a seventh card.
-const tools = computed(() => skills.value.filter((group) => group.id !== 'languages'))
-const spoken = computed(() => skills.value.find((group) => group.id === 'languages'))
 
 const icons = {
   programming: Terminal,
@@ -17,7 +12,8 @@ const icons = {
   backend: Server,
   database: Database,
   devops: Cloud,
-  ai: Workflow,
+  ai: Bot,
+  languages: Languages,
 }
 
 function tilt(event) {
@@ -36,17 +32,17 @@ function resetTilt(event) {
 </script>
 
 <template>
-  <section id="skills" class="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+  <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28">
     <div
-      class="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full blur-2xl"
+      class="absolute -left-24 top-0 h-[28rem] w-[28rem] animate-breathe rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.28), transparent 70%)"
     />
     <div
-      class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] rounded-full blur-2xl"
+      class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] animate-breathe rounded-full blur-2xl [animation-delay:-2.5s]"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.2), transparent 70%)"
     />
     <div
-      class="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl"
+      class="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 animate-breathe rounded-full blur-2xl [animation-delay:-4s]"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.14), transparent 70%)"
     />
 
@@ -57,25 +53,25 @@ function resetTilt(event) {
 
       <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         <div
-          v-for="group in tools"
+          v-for="group in skills"
           :key="group.id"
           data-reveal
-          class="glass-card rounded-2xl p-6 text-center md:text-left"
+          class="glass-card rounded-2xl p-6"
           @pointermove="tilt"
           @pointerleave="resetTilt"
         >
           <div class="glass-card-content">
             <h3
-              class="flex items-center justify-center gap-2 font-display text-base font-semibold text-accent-pink md:justify-start"
+              class="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-accent-pink"
             >
               <component :is="icons[group.id]" :size="16" />
               {{ group.label }}
             </h3>
-            <ul class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+            <ul class="mt-4 flex flex-wrap gap-2">
               <li
                 v-for="item in group.items"
                 :key="item"
-                class="rounded-md border border-line/15 px-3 py-1 text-xs text-body"
+                class="rounded-full border border-line/10 px-3 py-1 text-xs text-body"
               >
                 {{ item }}
               </li>
@@ -83,11 +79,6 @@ function resetTilt(event) {
           </div>
         </div>
       </div>
-
-      <p v-if="spoken" data-reveal class="mt-8 text-center text-sm text-muted">
-        <span class="font-medium text-heading">{{ spoken.label }}:</span>
-        {{ spoken.items.join(' · ') }}
-      </p>
     </div>
   </section>
 </template>

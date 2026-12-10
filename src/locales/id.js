@@ -19,12 +19,10 @@ export default {
   },
   profile: {
     tagline:
-      'Software engineer full-stack dengan 4 tahun pengalaman profesional membangun layanan backend yang skalabel, integrasi e-commerce, dan frontend yang responsif. Mahir dalam Node.js, TypeScript, React, Vue, Docker, dan arsitektur microservices, menghadirkan sistem produksi untuk platform SaaS, e-commerce, dan berbasis AI di perusahaan-perusahaan Singapura dan Indonesia.',
+      'Software engineer full-stack dengan 4 tahun pengalaman profesional membangun layanan backend yang skalabel, integrasi e-commerce, dan frontend yang responsif. Mahir dalam Node.js, TypeScript, React, Vue, Docker, dan arsitektur microservices — menghadirkan sistem produksi untuk platform SaaS, e-commerce, dan berbasis AI di perusahaan-perusahaan Singapura dan Indonesia.',
   },
   hero: {
     greeting: 'Halo, saya',
-    summary:
-      'Saya membangun layanan backend, integrasi e-commerce, dan platform pemesanan untuk perusahaan di Singapura dan Indonesia.',
     contact: 'Hubungi Saya',
     viewCv: 'Lihat CV',
     scrollDown: 'Gulir ke bawah',
@@ -44,7 +42,7 @@ export default {
       title: 'Backend & Microservices',
       summary: 'Layanan andal dan teruji yang skalabel mengikuti volume pesanan dan event.',
       detail:
-        'Saya merancang microservices berbasis event dengan Node.js, NestJS, Docker, dan RabbitMQ, termasuk integrasi Shopee, Shopify, dan TikTok Shop yang menangani ribuan event pesanan setiap hari.',
+        'Saya merancang microservices berbasis event dengan Node.js, NestJS, Docker, dan RabbitMQ — termasuk integrasi Shopee, Shopify, dan TikTok Shop yang menangani ribuan event pesanan setiap hari.',
       points: [
         'REST API dengan Node.js, NestJS, Laravel, Spring Boot',
         'Lapisan data MongoDB, MySQL, PostgreSQL',
@@ -85,7 +83,7 @@ export default {
   },
   experience: {
     ezb: {
-      date: 'Agu 2025 – Sekarang · Kontrak',
+      date: 'Agu 2025 — Sekarang · Kontrak',
       highlight:
         'Membangun pustaka komponen Vue/React yang dapat dipakai ulang untuk platform pemesanan perjalanan, menstandarkan pola desain di seluruh fitur baru.',
       points: [
@@ -98,7 +96,7 @@ export default {
       ],
     },
     dap: {
-      date: 'Mei 2025 – Sekarang · Freelance',
+      date: 'Mei 2025 — Sekarang · Freelance',
       highlight:
         'Membangun integrasi otomatis OAuth + webhook TikTok Shop, memangkas waktu penyiapan integrasi sekitar 40%.',
       points: [
@@ -110,7 +108,7 @@ export default {
       ],
     },
     heypico: {
-      date: 'Mei 2025 – Agu 2025',
+      date: 'Mei 2025 — Agu 2025',
       highlight:
         'Merancang API backend NestJS dan pipeline alur kerja AI n8n, mengintegrasikan kemampuan LLM ke dalam fitur produksi.',
       points: [
@@ -122,19 +120,19 @@ export default {
       ],
     },
     grip: {
-      date: 'Agu 2023 – Mei 2025',
+      date: 'Agu 2023 — Mei 2025',
       highlight:
         'Memangkas upaya rekonsiliasi manual ~60% lewat integrasi Shopee/Shopify berbasis event yang menangani ribuan pesanan per hari.',
       points: [
         'Menghadirkan API backend yang teruji dengan Node.js, MongoDB, dan MySQL, mendukung operasional e-commerce untuk merchant Shopee dan Shopify.',
         'Membangun arsitektur microservices dengan Docker dan RabbitMQ, memungkinkan komunikasi asinkron antar layanan yang andal pada sistem terdistribusi.',
         'Meningkatkan kecepatan pembuatan dokumen laporan PDF/HTML di sisi server sekitar 70% dengan merancang pipeline rendering headless menggunakan EJS, Puppeteer, dan Browserless pada infrastruktur terkontainerisasi.',
-        'Meningkatkan cakupan pengujian backend dan stabilitas API di 5+ layanan, mengurangi laporan bug produksi sekitar 35%, dengan kontrak API yang konsisten, integration test, dan lapisan middleware penanganan error bersama.',
+        'Meningkatkan cakupan pengujian backend dan stabilitas API di 5+ layanan — mengurangi laporan bug produksi sekitar 35% — dengan kontrak API yang konsisten, integration test, dan lapisan middleware penanganan error bersama.',
         'Menghadirkan sistem integrasi Shopee dan Shopify yang menangani ribuan event pesanan per hari, mengurangi upaya rekonsiliasi manual sekitar 60% dengan microservices berbasis event menggunakan RabbitMQ.',
       ],
     },
     adakerja: {
-      date: 'Jun 2022 – Nov 2022',
+      date: 'Jun 2022 — Nov 2022',
       highlight: 'Merilis fitur dan memperbaiki bug pada aplikasi React Native dan backend Node.js AdaKerja.',
       points: [
         'Mengembangkan fitur baru dan memperbaiki bug pada aplikasi mobile AdaKerja menggunakan React Native, meningkatkan stabilitas yang dirasakan pengguna.',
@@ -182,7 +180,6 @@ export default {
   projects: {
     title: 'Proyek',
     accent: 'Terbaru',
-    visit: 'Lihat proyek',
     descriptions: {
       numpak:
         'Pembangunan ulang proyek Atma Jaya Rental saya sebelumnya dengan stack dan versi terbaru: aplikasi web Nuxt 4 dalam bahasa Inggris dan Indonesia, API NestJS, dan monorepo Turborepo. Pelanggan memesan mobil dengan atau tanpa sopir, sementara sopir dan admin punya area masing-masing.',
@@ -191,11 +188,8 @@ export default {
       automation:
         'API Flask yang berjalan di perangkat lewat Termux untuk mengendalikan Grab, Gojek, dan aplikasi Android lain melalui otomasi UI, diorkestrasi dengan n8n dan diekspos melalui Cloudflare Tunnel.',
       chatbot: 'Chatbot yang sadar lokasi, dibangun di atas Ollama dan OpenWebUI, terintegrasi dengan Google Maps.',
-      kartini: 'Sistem absensi berbasis web untuk SMK Kartini Batam, sekaligus skripsi saya.',
+      kartini: 'Sistem absensi berbasis web untuk SMK Kartini Batam — sekaligus skripsi saya.',
       messenger: 'Chatbot yang berinteraksi dengan pengguna dan menghitung jumlah hari menuju tanggal lahir tertentu.',
-      'rental-web': 'Frontend web untuk sistem rental mobil Atma Jaya Rental.',
-      'rental-api': 'Backend Laravel 9 untuk sistem rental mobil Atma Jaya Rental.',
-      'rental-mobile': 'Aplikasi mobile untuk sistem rental mobil Atma Jaya Rental.',
       'navier-stokes': 'Simulasi dan pemodelan masalah lid-driven cavity dengan Python.',
     },
   },

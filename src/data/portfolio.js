@@ -37,8 +37,7 @@ export const skills = [
 export const projects = [
   {
     id: 'numpak',
-    featured: true,
-    title: 'Numpak: Car Rental Platform',
+    title: 'Numpak — Car Rental Platform',
     year: '2026',
     image: 'numpak-logo.svg',
     link: 'https://numpak-rental.vercel.app/',
@@ -46,8 +45,7 @@ export const projects = [
   },
   {
     id: 'uptodae',
-    featured: true,
-    title: 'UpToDae: Payday Budgeting App',
+    title: 'UpToDae — Payday Budgeting App',
     year: '2026',
     image: 'uptodae.jpg',
     link: 'https://uptodae.vercel.app/',
@@ -85,7 +83,7 @@ export const projects = [
   },
   {
     id: 'rental-web',
-    title: 'Atma Jaya Rental: Frontend',
+    title: 'Atma Jaya Rental — Frontend',
     year: '2022',
     image: 'proj1.png',
     link: 'https://github.com/agungmulia/atmajayarental0426',
@@ -93,7 +91,7 @@ export const projects = [
   },
   {
     id: 'rental-api',
-    title: 'Atma Jaya Rental: Backend',
+    title: 'Atma Jaya Rental — Backend',
     year: '2022',
     image: 'laravel.png',
     link: 'https://github.com/agungmulia/atmajayarental0426-laravel',
@@ -101,7 +99,7 @@ export const projects = [
   },
   {
     id: 'rental-mobile',
-    title: 'Atma Jaya Rental: Mobile',
+    title: 'Atma Jaya Rental — Mobile',
     year: '2022',
     image: 'proj3.png',
     link: 'https://github.com/agungmulia/atmajayarental0426-mobile',
@@ -126,8 +124,8 @@ export const experience = [
 ]
 
 export const education = [
-  { id: 'uajy', school: 'Universitas Atma Jaya Yogyakarta', image: 'uajy.png', year: '2019 – 2023' },
-  { id: 'kartini', school: 'Kartini Vocational High School', image: 'kartini.png', year: '2016 – 2019' },
+  { id: 'uajy', school: 'Universitas Atma Jaya Yogyakarta', image: 'uajy.png', year: '2019 — 2023' },
+  { id: 'kartini', school: 'Kartini Vocational High School', image: 'kartini.png', year: '2016 — 2019' },
 ]
 
 export const navLinks = [

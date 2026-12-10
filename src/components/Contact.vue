@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { Mail, MessageCircle } from '@lucide/vue'
+import { Mail, MessageCircle, ArrowRight, Code2, Briefcase, Camera } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { profile } from '../data/portfolio'
 
@@ -22,10 +22,16 @@ const contactMethods = computed(() => [
     icon: MessageCircle,
   },
 ])
+
+const socialIcons = {
+  GitHub: Code2,
+  LinkedIn: Briefcase,
+  Instagram: Camera,
+}
 </script>
 
 <template>
-  <footer id="contact" class="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
+  <footer id="contact" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
     <div data-reveal class="text-center">
       <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('contact.title') }} <span class="text-accent-pink">{{ t('contact.accent') }}</span>
@@ -42,16 +48,19 @@ const contactMethods = computed(() => [
         :href="method.href"
         target="_blank"
         rel="noopener"
-        class="group rounded-xl border border-line/10 bg-panel/60 p-5 text-center transition hover:border-accent-pink/40 sm:p-6 sm:text-left"
+        class="group rounded-2xl border border-line/10 bg-panel/60 p-5 transition hover:border-accent-pink/40 sm:p-6"
       >
         <div
-          class="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-accent-pink/15 text-accent-pink sm:mx-0"
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-pink/15 text-accent-pink"
         >
           <component :is="method.icon" :size="18" />
         </div>
-        <p class="mt-4 text-sm text-subtle">{{ method.name }}</p>
+        <p class="mt-4 text-xs uppercase tracking-widest text-subtle">{{ method.name }}</p>
         <p class="mt-1 break-all text-base text-heading sm:text-lg">{{ method.value }}</p>
-        <span class="mt-4 block text-sm text-accent-pink">{{ method.cta }}</span>
+        <span class="mt-4 flex items-center gap-1 text-sm text-accent-pink">
+          {{ method.cta }}
+          <ArrowRight :size="14" class="transition group-hover:translate-x-1" />
+        </span>
       </a>
     </div>
 
@@ -64,8 +73,9 @@ const contactMethods = computed(() => [
           :href="social.url"
           target="_blank"
           rel="noopener"
-          class="py-2 transition hover:text-heading"
+          class="flex items-center gap-1.5 transition hover:text-heading"
         >
+          <component :is="socialIcons[social.name]" :size="15" />
           {{ social.name }}
         </a>
       </div>

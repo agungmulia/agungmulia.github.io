@@ -1,15 +1,16 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { FileText } from '@lucide/vue'
+import { ArrowRight, Download } from '@lucide/vue'
 import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
-import HeroOrbit from './HeroOrbit.vue'
 
 const { t } = useI18n()
 const { stats } = useContent()
 const cvPreview = useCvPreview()
+
+const ThreeBackground = defineAsyncComponent(() => import('./ThreeBackground.vue'))
 
 function scrollTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -47,27 +48,9 @@ function animateCount(index, target, duration = 1200) {
 }
 
 const statsRow = ref(null)
-const stage = ref(null)
-
-// Chips around the portrait: `depth` is how far they shift with the pointer (px), so nearer
-// chips move more. Positions are percentages of the portrait column.
-const orbitChips = [
-  { label: 'Node.js', front: false, depth: 10, pos: { left: '-4%', top: '16%' } },
-  { label: 'Docker', front: false, depth: 14, pos: { right: '-3%', top: '8%' } },
-  { label: 'Vue.js', front: false, depth: 8, pos: { right: '-7%', top: '42%' } },
-  { label: 'NestJS', front: true, depth: 28, pos: { left: '-8%', bottom: '26%' } },
-  { label: 'RabbitMQ', front: true, depth: 34, pos: { right: '-3%', bottom: '14%' } },
-  { label: 'PostgreSQL', front: true, depth: 22, pos: { left: '10%', bottom: '-2%' } },
-]
-
-function onPointerMove(event) {
-  stage.value?.style.setProperty('--px', ((event.clientX / window.innerWidth - 0.5) * 2).toFixed(3))
-  stage.value?.style.setProperty('--py', ((event.clientY / window.innerHeight - 0.5) * 2).toFixed(3))
-}
 let statsObserver
 
 onMounted(() => {
-  window.addEventListener('pointermove', onPointerMove, { passive: true })
   statsObserver = new IntersectionObserver(
     (entries) => {
       if (!entries[0].isIntersecting) return
@@ -80,10 +63,7 @@ onMounted(() => {
   )
   if (statsRow.value) statsObserver.observe(statsRow.value)
 })
-onUnmounted(() => {
-  statsObserver?.disconnect()
-  window.removeEventListener('pointermove', onPointerMove)
-})
+onUnmounted(() => statsObserver?.disconnect())
 
 function tilt(event) {
   const el = event.currentTarget
@@ -99,31 +79,37 @@ function resetTilt(event) {
 </script>
 
 <template>
-  <section id="home" class="relative flex items-center overflow-x-clip pb-16 pt-28 md:min-h-[100dvh] md:pb-0 md:pt-24">
-    <div class="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-2 md:items-center md:gap-12">
-      <div data-reveal class="text-center md:text-left">
-        <p class="mb-4 text-sm text-accent-pink">
+  <section
+    id="home"
+    class="relative flex min-h-screen items-center overflow-hidden bg-grid bg-grid-fade pt-20 sm:pt-24"
+  >
+    <ThreeBackground />
+
+    <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-6 sm:gap-12 md:grid-cols-2 md:items-center">
+      <div data-reveal>
+        <p class="mb-4 text-xs uppercase tracking-[0.2em] text-accent-pink sm:text-sm sm:tracking-[0.3em]">
           {{ profile.role }}
-          <span class="mt-1 block text-subtle sm:mt-0 sm:inline"><span class="hidden sm:inline">· </span>{{ profile.location }}</span>
+          <span class="mt-1 block text-subtle sm:mt-0 sm:inline">· {{ profile.location }}</span>
         </p>
         <h1 class="font-display text-4xl font-semibold leading-tight text-heading sm:text-5xl md:text-6xl">
           {{ t('hero.greeting') }}
           <span class="text-accent-pink">{{ profile.fullName }}</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-lg text-muted md:mx-0">{{ t('hero.summary') }}</p>
+        <p class="mt-6 max-w-lg text-muted">{{ t('profile.tagline') }}</p>
 
-        <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+        <div class="mt-8 flex flex-wrap gap-4">
           <button
-            class="rounded-lg bg-accent-solid px-6 py-3 text-sm font-medium text-white transition hover:bg-accent-deep"
+            class="group flex items-center gap-2 rounded-full bg-accent-pink px-6 py-3 text-sm font-medium text-white shadow-lg shadow-accent-pink/20 transition hover:bg-pink-500"
             @click="scrollTo('contact')"
           >
             {{ t('hero.contact') }}
+            <ArrowRight :size="16" class="transition group-hover:translate-x-1" />
           </button>
           <button
-            class="flex items-center gap-2 rounded-lg border border-line/20 px-6 py-3 text-sm font-medium text-heading transition hover:border-line/50"
+            class="flex items-center gap-2 rounded-full border border-line/15 px-6 py-3 text-sm font-medium text-heading transition hover:border-line/40"
             @click="cvPreview.open()"
           >
-            <FileText :size="16" />
+            <Download :size="16" />
             {{ t('hero.viewCv') }}
           </button>
         </div>
@@ -141,20 +127,28 @@ function resetTilt(event) {
         </div>
       </div>
 
-      <div ref="stage" data-reveal class="relative mx-auto flex max-w-xs justify-center md:max-w-md">
-        <HeroOrbit :chips="orbitChips" />
-        <img
-          :src="`./img/${profile.heroImage}`"
-          :alt="t('hero.imageAlt')"
-          width="1277"
-          height="1232"
-          fetchpriority="high"
-          class="relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
-          @pointermove="tilt"
-          @pointerleave="resetTilt"
+      <div data-reveal class="relative mx-auto flex max-w-xs justify-center md:max-w-md">
+        <div
+          class="absolute inset-0 m-auto h-44 w-44 animate-breathe rounded-full bg-accent-pink/25 blur-3xl sm:h-64 sm:w-64 md:h-80 md:w-80"
         />
-        <HeroOrbit :chips="orbitChips" front />
+        <div class="w-full animate-float">
+          <img
+            :src="`./img/${profile.heroImage}`"
+            :alt="t('hero.imageAlt')"
+            class="relative z-10 w-full max-w-[220px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
+            @pointermove="tilt"
+            @pointerleave="resetTilt"
+          />
+        </div>
       </div>
     </div>
+
+    <button
+      class="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 animate-bounce text-subtle md:block"
+      :aria-label="t('hero.scrollDown')"
+      @click="scrollTo('about')"
+    >
+      ↓
+    </button>
   </section>
 </template>
