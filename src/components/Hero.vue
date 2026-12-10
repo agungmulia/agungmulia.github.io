@@ -6,7 +6,6 @@ import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
 import { scrollToSection as scrollTo } from '../composables/scrollToSection'
-import { spot } from '../composables/glassTilt'
 
 const ThreeBackground = defineAsyncComponent(() => import('./ThreeBackground.vue'))
 
@@ -105,7 +104,6 @@ function resetTilt(event) {
             <button
               class="glass-card rounded-lg px-6 py-3 text-sm font-medium text-heading"
               @click="cvPreview.open()"
-              @pointermove="spot"
             >
               <span class="glass-card-content flex items-center gap-2">
                 <FileText :size="16" class="text-accent-text" />

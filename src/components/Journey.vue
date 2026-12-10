@@ -61,7 +61,7 @@ function close() {
             </div>
             <p class="text-sm font-medium text-accent-text">{{ job.company }}</p>
             <p class="mt-3 text-sm text-body">{{ job.highlight }}</p>
-            <span class="mt-4 inline-block text-sm font-medium text-accent-text underline-offset-4 group-hover:underline">
+            <span class="mt-4 inline-block text-sm font-medium text-body underline-offset-4 transition group-hover:text-accent-text group-hover:underline">
               {{ t('common.details') }}
             </span>
           </div>

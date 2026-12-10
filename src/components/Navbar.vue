@@ -7,7 +7,6 @@ import { useContent } from '../composables/useContent'
 import { useLocale } from '../composables/useLocale'
 import { useTheme } from '../composables/useTheme'
 import { scrollToSection } from '../composables/scrollToSection'
-import { spot } from '../composables/glassTilt'
 
 const { t } = useI18n()
 const { navLinks } = useContent()
@@ -40,7 +39,7 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <header class="glass-card glass-dense glass-fixed inset-x-0 top-0 z-50" @pointermove="spot">
+  <header class="glass-card glass-dense glass-fixed inset-x-0 top-0 z-50">
     <div class="glass-card-content mx-auto max-w-6xl">
       <nav class="flex items-center justify-between px-6 py-4">
         <button class="font-display text-lg font-semibold text-heading" @click="scrollTo('home')">

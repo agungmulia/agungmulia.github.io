@@ -2,13 +2,10 @@
 import { ref, watch } from 'vue'
 import { X } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
-import { spot as moveSpot } from '../composables/glassTilt'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   panelClass: { type: String, default: 'max-w-lg' },
-  // Light spot that follows the pointer; off where the content (a PDF) takes the pointer.
-  spot: { type: Boolean, default: true },
   // Fill the viewport height; the slot lays itself out and scrolls only what it needs to.
   fill: { type: Boolean, default: false },
 })
@@ -38,11 +35,7 @@ function onBackdropClick(event) {
     @click="onBackdropClick"
     @close="emit('close')"
   >
-    <div
-      class="glass-card glass-dense rounded-3xl"
-      :class="{ 'glass-static': !spot }"
-      @pointermove="spot && moveSpot($event)"
-    >
+    <div class="glass-card glass-dense rounded-3xl">
       <div
         class="glass-card-content relative p-5 sm:p-8"
         :class="fill ? 'flex h-[90dvh] flex-col overflow-hidden' : 'max-h-[80vh] overflow-y-auto'"

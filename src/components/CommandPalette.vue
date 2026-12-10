@@ -16,7 +16,6 @@ import { useTheme } from '../composables/useTheme'
 import { useCvPreview } from '../composables/useCvPreview'
 import { brandIcons } from './brandIcons'
 import { scrollToSection as scrollTo } from '../composables/scrollToSection'
-import { spot } from '../composables/glassTilt'
 
 const { t } = useI18n()
 const { navLinks } = useContent()
@@ -146,7 +145,6 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
     class="glass-card glass-fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs text-body hover:text-heading sm:flex"
     :aria-label="t('palette.open')"
     @click="openPalette"
-    @pointermove="spot"
   >
     <Search :size="14" />
     {{ t('palette.button') }}
@@ -158,7 +156,7 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
     class="w-full max-w-xl overflow-visible bg-transparent p-0 text-body backdrop:backdrop-blur-sm"
     @click="onBackdropClick"
   >
-   <div class="glass-card glass-dense rounded-3xl" @pointermove="spot">
+   <div class="glass-card glass-dense rounded-3xl">
     <div class="flex items-center gap-3 border-b border-line/10 px-5 py-4">
       <Search :size="18" class="shrink-0 text-subtle" />
       <input
