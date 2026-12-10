@@ -7,6 +7,7 @@ import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
 import { scrollToSection as scrollTo } from '../composables/scrollToSection'
 import { introActive } from '../composables/intro'
+import { tilt as cardTilt, resetTilt as resetCardTilt } from '../composables/glassTilt'
 
 const ThreeBackground = defineAsyncComponent(() => import('./ThreeBackground.vue'))
 
@@ -134,13 +135,22 @@ function resetTilt(event) {
 
       <div
         ref="statsRow"
-        class="mt-12 grid grid-cols-3 gap-4 border-t border-line/10 pt-8 text-center sm:gap-6 md:mt-14 md:text-left"
+        class="mt-12 grid grid-cols-3 gap-3 text-center sm:gap-5 md:mt-14 md:text-left"
       >
-        <div v-for="(stat, index) in stats" :key="stat.id" class="intro-item" :style="{ '--d': `${2.2 + index * 0.15}s` }">
-          <p class="font-display text-xl font-semibold tabular-nums text-heading sm:text-3xl">
-            {{ displayValue(stat, index) }}
-          </p>
-          <p class="mt-1 text-xs text-subtle sm:text-sm">{{ stat.label }}</p>
+        <div
+          v-for="(stat, index) in stats"
+          :key="stat.id"
+          class="intro-item glass-card rounded-2xl px-3 py-4 sm:px-6 sm:py-5"
+          :style="{ '--d': `${2.2 + index * 0.15}s` }"
+          @pointermove="cardTilt"
+          @pointerleave="resetCardTilt"
+        >
+          <div class="glass-card-content">
+            <p class="font-display text-xl font-semibold tabular-nums text-heading sm:text-3xl">
+              {{ displayValue(stat, index) }}
+            </p>
+            <p class="mt-1 text-xs text-body sm:text-sm">{{ stat.label }}</p>
+          </div>
         </div>
       </div>
     </div>
