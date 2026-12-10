@@ -10,8 +10,9 @@
   --color-heading: 255 255 255;
   --color-body: 203 213 225;
   --color-muted: 148 163 184;
-  --color-subtle: 100 116 139;
+  --color-subtle: 125 140 165;
   --color-faint: 71 85 105;
+  --color-accent: 236 72 153;
   --color-line: 255 255 255;
   --color-chip: 255 255 255;
 }
@@ -23,8 +24,9 @@
   --color-heading: 15 23 42;
   --color-body: 51 65 85;
   --color-muted: 71 85 105;
-  --color-subtle: 100 116 139;
+  --color-subtle: 82 95 115;
   --color-faint: 148 163 184;
+  --color-accent: 190 24 93;
   --color-line: 15 23 42;
   --color-chip: 15 23 42;
 }
@@ -46,8 +48,8 @@ body {
 }
 
 ::selection {
-  background: theme('colors.accent.pink');
-  color: white;
+  background: rgb(var(--color-accent) / 0.3);
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
@@ -62,7 +64,7 @@ body {
 }
 
 .font-display {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
 /* Scroll-reveal: elements start hidden, .in-view (toggled by useReveal) fades/slides them in */
@@ -74,4 +76,26 @@ body {
 [data-reveal].in-view {
   opacity: 1;
   transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

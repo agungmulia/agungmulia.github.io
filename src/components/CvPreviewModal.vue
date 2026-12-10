@@ -19,7 +19,7 @@ const { isOpen, close } = useCvPreview()
       <a
         :href="profile.cvUrl"
         download
-        class="flex items-center gap-2 rounded-full bg-accent-pink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-pink-500"
+        class="flex items-center gap-2 rounded-lg bg-accent-solid px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent-deep"
       >
         <Download :size="16" />
         {{ t('cv.download') }}
@@ -28,7 +28,7 @@ const { isOpen, close } = useCvPreview()
         :href="profile.cvUrl"
         target="_blank"
         rel="noopener"
-        class="flex items-center gap-2 rounded-full border border-line/15 px-5 py-2.5 text-sm font-medium text-heading transition hover:border-line/40"
+        class="flex items-center gap-2 rounded-lg border border-line/20 px-5 py-2.5 text-sm font-medium text-heading transition hover:border-line/40"
       >
         <ExternalLink :size="16" />
         {{ t('cv.openTab') }}

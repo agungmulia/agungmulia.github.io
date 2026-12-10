@@ -19,10 +19,12 @@ export default {
   },
   profile: {
     tagline:
-      'Full-stack software engineer with 4 years of professional experience building scalable backend services, e-commerce integrations, and responsive frontends. Proficient in Node.js, TypeScript, React, Vue, Docker, and microservices architecture — delivering production systems for SaaS, e-commerce, and AI-powered platforms across Singapore and Indonesia based companies.',
+      'Full-stack software engineer with 4 years of professional experience building scalable backend services, e-commerce integrations, and responsive frontends. Proficient in Node.js, TypeScript, React, Vue, Docker, and microservices architecture, delivering production systems for SaaS, e-commerce, and AI-powered platforms across Singapore and Indonesia based companies.',
   },
   hero: {
     greeting: "Hi, I'm",
+    summary:
+      'I build backend services, e-commerce integrations, and booking platforms for companies in Singapore and Indonesia.',
     contact: 'Contact Me',
     viewCv: 'View CV',
     scrollDown: 'Scroll down',
@@ -42,7 +44,7 @@ export default {
       title: 'Backend & Microservices',
       summary: 'Reliable, well-tested services that scale with order and event volume.',
       detail:
-        'I design event-driven microservices with Node.js, NestJS, Docker, and RabbitMQ — including Shopee, Shopify, and TikTok Shop integrations handling thousands of daily order events.',
+        'I design event-driven microservices with Node.js, NestJS, Docker, and RabbitMQ, including Shopee, Shopify, and TikTok Shop integrations handling thousands of daily order events.',
       points: [
         'REST APIs with Node.js, NestJS, Laravel, Spring Boot',
         'MongoDB, MySQL, PostgreSQL data layers',
@@ -83,7 +85,7 @@ export default {
   },
   experience: {
     ezb: {
-      date: 'Aug 2025 — Present · Contract',
+      date: 'Aug 2025 – Present · Contract',
       highlight:
         'Built reusable Vue/React component libraries for a travel booking platform, standardizing design patterns across new features.',
       points: [
@@ -96,7 +98,7 @@ export default {
       ],
     },
     dap: {
-      date: 'May 2025 — Present · Freelance',
+      date: 'May 2025 – Present · Freelance',
       highlight: 'Built an automated TikTok Shop OAuth + webhook integration, cutting integration setup time by ~40%.',
       points: [
         'Continued backend development from Grip Principle under DAP Asia Pacific, maintaining service continuity across the company transition.',
@@ -107,7 +109,7 @@ export default {
       ],
     },
     heypico: {
-      date: 'May 2025 — Aug 2025',
+      date: 'May 2025 – Aug 2025',
       highlight:
         'Architected NestJS backend APIs and n8n AI workflow pipelines, integrating LLM capabilities into production features.',
       points: [
@@ -119,19 +121,19 @@ export default {
       ],
     },
     grip: {
-      date: 'Aug 2023 — May 2025',
+      date: 'Aug 2023 – May 2025',
       highlight:
         'Cut manual reconciliation effort ~60% with event-driven Shopee/Shopify integrations handling thousands of daily orders.',
       points: [
         'Delivered well-tested backend APIs using Node.js, MongoDB, and MySQL, supporting e-commerce operations for Shopee and Shopify merchants.',
         'Built microservices architecture with Docker and RabbitMQ, enabling reliable async inter-service communication across distributed systems.',
         'Improved document generation speed for server-side PDF/HTML reports by ~70% by architecting a headless rendering pipeline using EJS, Puppeteer, and Browserless on containerized infrastructure.',
-        'Increased backend test coverage and API stability across 5+ services — reducing production bug reports by ~35% — with consistent API contracts, integration tests, and a shared error-handling middleware layer.',
+        'Increased backend test coverage and API stability across 5+ services, reducing production bug reports by ~35%, with consistent API contracts, integration tests, and a shared error-handling middleware layer.',
         'Delivered a Shopee and Shopify integration system handling thousands of daily order events, reducing manual reconciliation effort by ~60% with event-driven microservices using RabbitMQ.',
       ],
     },
     adakerja: {
-      date: 'Jun 2022 — Nov 2022',
+      date: 'Jun 2022 – Nov 2022',
       highlight: 'Shipped features and fixed bugs across the AdaKerja React Native app and Node.js backend.',
       points: [
         'Developed new features and fixed bugs in the AdaKerja mobile app using React Native, improving user-facing stability.',
@@ -187,7 +189,7 @@ export default {
       automation:
         'Flask API running on-device via Termux that drives Grab, Gojek, and other Android apps through UI automation, orchestrated through n8n and exposed via a Cloudflare Tunnel.',
       chatbot: 'Location-aware chatbot built on Ollama and OpenWebUI, integrated with Google Maps.',
-      kartini: 'Web-based attendance system for SMK Kartini Batam — also my bachelor thesis.',
+      kartini: 'Web-based attendance system for SMK Kartini Batam, also my bachelor thesis.',
       messenger: 'Chatbot that converses with users and calculates days until a given birth date.',
       'navier-stokes': 'Simulating and modelling the lid-driven cavity problem with Python.',
     },

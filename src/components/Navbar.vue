@@ -58,7 +58,7 @@ onUnmounted(() => observer?.disconnect())
 
       <div class="flex items-center gap-3">
         <button
-          class="rounded-full p-2 text-subtle transition hover:bg-chip/10 hover:text-heading"
+          class="rounded-lg p-2 text-subtle transition hover:bg-chip/10 hover:text-heading"
           :aria-label="t('navbar.toggleTheme')"
           @click="toggleTheme"
         >
@@ -67,7 +67,7 @@ onUnmounted(() => observer?.disconnect())
         </button>
 
         <button
-          class="flex items-center gap-1 rounded-full p-2 text-xs font-medium uppercase text-subtle transition hover:bg-chip/10 hover:text-heading"
+          class="flex items-center gap-1 rounded-lg p-2 text-xs font-medium uppercase text-subtle transition hover:bg-chip/10 hover:text-heading"
           :aria-label="t('navbar.switchLanguage')"
           @click="toggleLocale"
         >
@@ -76,7 +76,7 @@ onUnmounted(() => observer?.disconnect())
         </button>
 
         <button
-          class="hidden rounded-full border border-accent-pink/40 px-4 py-1.5 text-sm text-accent-pink transition hover:bg-accent-pink hover:text-white sm:block"
+          class="hidden rounded-lg border border-accent-pink/50 px-4 py-1.5 text-sm text-accent-pink transition hover:bg-accent-solid hover:text-white sm:block"
           @click="scrollTo('contact')"
         >
           {{ t('navbar.sayHi') }}

@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { Mail, MessageCircle, ArrowRight, Code2, Briefcase, Camera } from '@lucide/vue'
+import { Mail, MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { profile } from '../data/portfolio'
 
@@ -22,12 +22,6 @@ const contactMethods = computed(() => [
     icon: MessageCircle,
   },
 ])
-
-const socialIcons = {
-  GitHub: Code2,
-  LinkedIn: Briefcase,
-  Instagram: Camera,
-}
 </script>
 
 <template>
@@ -55,12 +49,9 @@ const socialIcons = {
         >
           <component :is="method.icon" :size="18" />
         </div>
-        <p class="mt-4 text-xs uppercase tracking-widest text-subtle">{{ method.name }}</p>
+        <p class="mt-4 text-sm text-subtle">{{ method.name }}</p>
         <p class="mt-1 break-all text-base text-heading sm:text-lg">{{ method.value }}</p>
-        <span class="mt-4 flex items-center gap-1 text-sm text-accent-pink">
-          {{ method.cta }}
-          <ArrowRight :size="14" class="transition group-hover:translate-x-1" />
-        </span>
+        <span class="mt-4 block text-sm text-accent-pink">{{ method.cta }}</span>
       </a>
     </div>
 
@@ -73,9 +64,8 @@ const socialIcons = {
           :href="social.url"
           target="_blank"
           rel="noopener"
-          class="flex items-center gap-1.5 transition hover:text-heading"
+          class="transition hover:text-heading"
         >
-          <component :is="socialIcons[social.name]" :size="15" />
           {{ social.name }}
         </a>
       </div>

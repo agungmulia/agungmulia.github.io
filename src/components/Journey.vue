@@ -50,7 +50,7 @@ function close() {
 
       <div class="mt-10 sm:mt-16">
         <h3
-          class="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-widest text-accent-pink"
+          class="flex items-center gap-2 font-display text-lg font-semibold text-accent-pink"
         >
           <Briefcase :size="16" /> {{ t('journey.experience') }}
         </h3>
@@ -71,7 +71,7 @@ function close() {
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <p class="font-display text-base font-semibold text-heading sm:text-lg">{{ job.role }}</p>
-                <span class="shrink-0 rounded-full bg-chip/5 px-3 py-1 text-xs text-muted">
+                <span class="shrink-0 rounded-md bg-chip/5 px-3 py-1 text-xs text-muted">
                   {{ job.date }}
                 </span>
               </div>
@@ -88,7 +88,7 @@ function close() {
 
       <div class="mt-10 sm:mt-16">
         <h3
-          class="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-widest text-accent-pink"
+          class="flex items-center gap-2 font-display text-lg font-semibold text-accent-pink"
         >
           <GraduationCap :size="16" /> {{ t('journey.education') }}
         </h3>
@@ -123,7 +123,7 @@ function close() {
 
     <Modal :open="selected !== null" @close="close">
       <template v-if="selected">
-        <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-subtle">
+        <div class="flex items-center gap-2 text-sm text-subtle">
           <component :is="selected.type === 'job' ? Briefcase : GraduationCap" :size="14" />
           {{ selected.type === 'job' ? t('journey.experience') : t('journey.education') }}
         </div>

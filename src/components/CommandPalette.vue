@@ -5,9 +5,7 @@ import {
   ArrowRight,
   Mail,
   MessageCircle,
-  Code2,
-  Briefcase,
-  Camera,
+  ExternalLink,
   FileText,
   SunMoon,
   Languages,
@@ -29,8 +27,6 @@ const dialog = ref(null)
 const input = ref(null)
 const query = ref('')
 const activeIndex = ref(0)
-
-const socialIcons = { GitHub: Code2, LinkedIn: Briefcase, Instagram: Camera }
 
 function scrollTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -71,7 +67,7 @@ const commands = computed(() => [
     id: `social-${social.name}`,
     label: social.name,
     hint: social.url.replace('https://', ''),
-    icon: socialIcons[social.name],
+    icon: ExternalLink,
     run: () => window.open(social.url, '_blank', 'noopener'),
   })),
   {
@@ -150,7 +146,7 @@ onUnmounted(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <template>
   <button
-    class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full border border-line/10 bg-panel/80 px-4 py-2.5 text-xs text-subtle shadow-lg backdrop-blur-md transition hover:border-accent-pink/40 hover:text-heading sm:flex"
+    class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-lg border border-line/15 bg-panel/80 px-4 py-2.5 text-xs text-subtle shadow-lg backdrop-blur-md transition hover:border-accent-pink/40 hover:text-heading sm:flex"
     :aria-label="t('palette.open')"
     @click="openPalette"
   >

@@ -32,7 +32,7 @@ function resetTilt(event) {
         target="_blank"
         rel="noopener"
         data-reveal
-        class="group overflow-hidden rounded-2xl border border-line/10 bg-panel/60 transition-shadow hover:shadow-2xl hover:shadow-accent-pink/10"
+        class="group overflow-hidden rounded-2xl border border-line/10 bg-panel/60 transition-shadow hover:shadow-xl hover:shadow-black/20"
         style="transition: transform 0.15s ease"
         @pointermove="tilt"
         @pointerleave="resetTilt"
@@ -61,7 +61,7 @@ function resetTilt(event) {
             <span
               v-for="tag in project.tags"
               :key="tag"
-              class="rounded-full bg-chip/5 px-2.5 py-1 text-xs text-muted"
+              class="rounded-md bg-chip/5 px-2.5 py-1 text-xs text-muted"
             >
               {{ tag }}
             </span>

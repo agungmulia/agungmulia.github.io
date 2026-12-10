@@ -34,15 +34,15 @@ function resetTilt(event) {
 <template>
   <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28">
     <div
-      class="absolute -left-24 top-0 h-[28rem] w-[28rem] animate-breathe rounded-full blur-2xl"
+      class="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.28), transparent 70%)"
     />
     <div
-      class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] animate-breathe rounded-full blur-2xl [animation-delay:-2.5s]"
+      class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.2), transparent 70%)"
     />
     <div
-      class="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 animate-breathe rounded-full blur-2xl [animation-delay:-4s]"
+      class="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.14), transparent 70%)"
     />
 
@@ -62,7 +62,7 @@ function resetTilt(event) {
         >
           <div class="glass-card-content">
             <h3
-              class="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-accent-pink"
+              class="flex items-center gap-2 font-display text-base font-semibold text-accent-pink"
             >
               <component :is="icons[group.id]" :size="16" />
               {{ group.label }}
@@ -71,7 +71,7 @@ function resetTilt(event) {
               <li
                 v-for="item in group.items"
                 :key="item"
-                class="rounded-full border border-line/10 px-3 py-1 text-xs text-body"
+                class="rounded-md border border-line/15 px-3 py-1 text-xs text-body"
               >
                 {{ item }}
               </li>

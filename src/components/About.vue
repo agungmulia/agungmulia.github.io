@@ -1,12 +1,9 @@
 <script setup>
-import { Server, Monitor, Sparkles } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useContent } from '../composables/useContent'
 
 const { t } = useI18n()
 const { services } = useContent()
-
-const icons = { backend: Server, frontend: Monitor, ai: Sparkles }
 </script>
 
 <template>
@@ -15,30 +12,29 @@ const icons = { backend: Server, frontend: Monitor, ai: Sparkles }
       <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('about.title') }} <span class="text-accent-pink">{{ t('about.accent') }}</span>
       </h2>
-      <p class="mt-4 text-left text-muted sm:text-center">{{ t('profile.tagline') }}</p>
+      <p class="mt-4 text-muted">{{ t('profile.tagline') }}</p>
     </div>
 
-    <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-3">
+    <div class="mt-10 divide-y divide-line/10 border-y border-line/10 sm:mt-16">
       <article
         v-for="service in services"
         :key="service.id"
         data-reveal
-        class="rounded-2xl border border-line/10 bg-panel/60 p-6 transition hover:border-accent-pink/40 hover:-translate-y-1 sm:p-8"
+        class="grid gap-5 py-8 text-center md:grid-cols-5 md:gap-10 md:py-10 md:text-left"
       >
-        <div
-          class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-pink/15 text-accent-pink"
-        >
-          <component :is="icons[service.id]" :size="20" />
+        <div class="md:col-span-2">
+          <h3 class="font-display text-xl font-semibold text-heading">{{ service.title }}</h3>
+          <p class="mt-2 text-sm text-muted">{{ service.summary }}</p>
         </div>
-        <h3 class="mt-4 font-display text-xl font-semibold text-heading">{{ service.title }}</h3>
-        <p class="mt-3 text-sm text-muted">{{ service.summary }}</p>
-        <p class="mt-4 text-sm text-subtle">{{ service.detail }}</p>
-        <ul class="mt-5 space-y-2 text-sm text-muted">
-          <li v-for="point in service.points" :key="point" class="flex items-start gap-2">
-            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-pink" />
-            {{ point }}
-          </li>
-        </ul>
+        <div class="md:col-span-3">
+          <p class="text-sm text-subtle">{{ service.detail }}</p>
+          <ul class="mx-auto mt-4 max-w-md space-y-2 text-left text-sm text-muted md:mx-0 md:max-w-none">
+            <li v-for="point in service.points" :key="point" class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-pink" />
+              {{ point }}
+            </li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>
