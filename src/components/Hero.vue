@@ -1,13 +1,11 @@
 <script setup>
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FileText } from '@lucide/vue'
 import { profile } from '../data/portfolio'
 import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
-
-// three.js is only needed here, so it loads in its own chunk after first paint.
-const HeroScene = defineAsyncComponent(() => import('./HeroScene.vue'))
+import HeroOrbit from './HeroOrbit.vue'
 
 const { t } = useI18n()
 const { stats } = useContent()
@@ -49,10 +47,27 @@ function animateCount(index, target, duration = 1200) {
 }
 
 const statsRow = ref(null)
-const portrait = ref(null)
+const stage = ref(null)
+
+// Chips around the portrait: `depth` is how far they shift with the pointer (px), so nearer
+// chips move more. Positions are percentages of the portrait column.
+const orbitChips = [
+  { label: 'Node.js', front: false, depth: 10, pos: { left: '-4%', top: '16%' } },
+  { label: 'Docker', front: false, depth: 14, pos: { right: '-3%', top: '8%' } },
+  { label: 'Vue.js', front: false, depth: 8, pos: { right: '-7%', top: '42%' } },
+  { label: 'NestJS', front: true, depth: 28, pos: { left: '-8%', bottom: '26%' } },
+  { label: 'RabbitMQ', front: true, depth: 34, pos: { right: '-3%', bottom: '14%' } },
+  { label: 'PostgreSQL', front: true, depth: 22, pos: { left: '10%', bottom: '-2%' } },
+]
+
+function onPointerMove(event) {
+  stage.value?.style.setProperty('--px', ((event.clientX / window.innerWidth - 0.5) * 2).toFixed(3))
+  stage.value?.style.setProperty('--py', ((event.clientY / window.innerHeight - 0.5) * 2).toFixed(3))
+}
 let statsObserver
 
 onMounted(() => {
+  window.addEventListener('pointermove', onPointerMove, { passive: true })
   statsObserver = new IntersectionObserver(
     (entries) => {
       if (!entries[0].isIntersecting) return
@@ -65,7 +80,10 @@ onMounted(() => {
   )
   if (statsRow.value) statsObserver.observe(statsRow.value)
 })
-onUnmounted(() => statsObserver?.disconnect())
+onUnmounted(() => {
+  statsObserver?.disconnect()
+  window.removeEventListener('pointermove', onPointerMove)
+})
 
 function tilt(event) {
   const el = event.currentTarget
@@ -123,21 +141,20 @@ function resetTilt(event) {
         </div>
       </div>
 
-      <div data-reveal class="mx-auto flex max-w-xs justify-center md:max-w-md">
+      <div ref="stage" data-reveal class="relative mx-auto flex max-w-xs justify-center md:max-w-md">
+        <HeroOrbit :chips="orbitChips" />
         <img
-          ref="portrait"
           :src="`./img/${profile.heroImage}`"
           :alt="t('hero.imageAlt')"
           width="1277"
           height="1232"
           fetchpriority="high"
-          class="w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
+          class="relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
           @pointermove="tilt"
           @pointerleave="resetTilt"
         />
+        <HeroOrbit :chips="orbitChips" front />
       </div>
     </div>
-
-    <HeroScene :anchor="portrait" />
   </section>
 </template>
