@@ -103,17 +103,17 @@ function resetTilt(event) {
 </script>
 
 <template>
-  <section id="home" class="relative flex items-center overflow-hidden bg-ink pb-16 pt-28 md:min-h-[100dvh] md:pb-12 md:pt-24">
+  <section id="home" class="relative flex items-center overflow-hidden bg-ink pb-16 pt-28 md:min-h-[100dvh] md:pb-12 md:pt-24 short:pb-6 short:pt-20">
     <ThreeBackground />
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
-      <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12">
+      <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12 short:gap-6">
         <div class="text-center md:col-span-7 md:text-left">
-          <p class="intro-item mb-5 text-sm" style="--d: 0.6s">
+          <p class="intro-item mb-5 text-sm short:mb-3" style="--d: 0.6s">
             <span class="font-medium text-accent-text">{{ profile.role }}</span>
             <span class="mt-1 block text-subtle sm:mt-0 sm:ml-1 sm:inline"><span class="hidden sm:inline">· </span>{{ profile.location }}</span>
           </p>
-          <h1 style="--d: 0.95s" class="intro-item font-display text-4xl font-semibold leading-[1.1] text-heading sm:text-6xl lg:text-7xl">
+          <h1 style="--d: 0.95s" class="intro-item font-display text-4xl font-semibold leading-[1.1] text-heading sm:text-6xl lg:text-7xl short:text-5xl">
             {{ t('hero.greeting') }}
             <!-- The full name is laid out invisibly so the heading never changes size while it types. -->
             <span class="grid text-accent-pink">
@@ -123,11 +123,11 @@ function resetTilt(event) {
               </span>
             </span>
           </h1>
-          <p style="--d: 1.4s" class="intro-item mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted md:mx-0">
+          <p style="--d: 1.4s" class="intro-item mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted md:mx-0 short:mt-4 short:text-sm">
             {{ t('profile.tagline') }}
           </p>
 
-          <div style="--d: 1.8s" class="intro-item mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div style="--d: 1.8s" class="intro-item mt-8 flex flex-wrap justify-center gap-3 md:justify-start short:mt-5">
             <button
               class="rounded-lg bg-pink-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-pink-700"
               @click="scrollTo('contact')"
@@ -154,7 +154,7 @@ function resetTilt(event) {
             width="1277"
             height="1232"
             fetchpriority="high"
-            style="--d: 1.2s" class="intro-item relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md"
+            style="--d: 1.2s" class="intro-item relative z-10 w-full max-w-[240px] object-contain transition-transform duration-500 ease-out will-change-transform sm:max-w-[320px] md:max-w-md short:max-w-[290px]"
             @pointermove="tilt"
             @pointerleave="resetTilt"
           />
@@ -163,18 +163,18 @@ function resetTilt(event) {
 
       <div
         ref="statsRow"
-        class="mt-12 grid grid-cols-3 gap-3 text-center sm:gap-5 md:mt-14 md:text-left"
+        class="mt-12 grid grid-cols-3 gap-3 text-center sm:gap-5 md:mt-14 md:text-left short:mt-6"
       >
         <div
           v-for="(stat, index) in stats"
           :key="stat.id"
-          class="intro-item glass-card rounded-2xl px-3 py-4 sm:px-6 sm:py-5"
+          class="intro-item glass-card rounded-2xl px-3 py-4 sm:px-6 sm:py-5 short:py-3"
           :style="{ '--d': `${2.2 + index * 0.15}s` }"
           @pointermove="cardTilt"
           @pointerleave="resetCardTilt"
         >
           <div class="glass-card-content">
-            <p class="font-display text-xl font-semibold tabular-nums text-heading sm:text-3xl">
+            <p class="font-display text-xl font-semibold tabular-nums text-heading sm:text-3xl short:text-2xl">
               {{ displayValue(stat, index) }}
             </p>
             <p class="mt-1 text-xs text-body sm:text-sm">{{ stat.label }}</p>

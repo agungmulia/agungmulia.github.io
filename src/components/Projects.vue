@@ -22,7 +22,7 @@ function rowPlacement(index) {
 
 <template>
   <section id="projects" class="relative overflow-hidden">
-    <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28">
+    <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-24 lg:py-28 short:py-10">
       <h2 data-reveal class="text-center font-display text-3xl font-semibold text-heading md:text-4xl">
         {{ t('projects.title') }} <span class="text-accent-pink">{{ t('projects.accent') }}</span>
       </h2>

@@ -28,7 +28,7 @@ const contactMethods = computed(() => [
 
 <template>
   <footer id="contact" class="relative flex min-h-[calc(100dvh-4.125rem)] flex-col overflow-hidden">
-    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:py-20">
+    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:py-20 short:py-5">
       <div data-reveal class="text-center">
         <h2 class="font-display text-3xl font-semibold text-heading md:text-4xl">
           {{ t('contact.title') }} <span class="text-accent-pink">{{ t('contact.accent') }}</span>
@@ -38,7 +38,7 @@ const contactMethods = computed(() => [
         </p>
       </div>
 
-      <div class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
+      <div class="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 short:mt-6">
         <a
           v-for="method in contactMethods"
           :key="method.name"
@@ -68,7 +68,7 @@ const contactMethods = computed(() => [
 
     <div class="relative mx-auto w-full max-w-6xl px-6">
       <div
-        class="flex flex-col items-center gap-3 border-t border-line/10 pb-20 pt-6 sm:flex-row sm:justify-between 2xl:pb-6"
+        class="flex flex-col items-center gap-3 border-t border-line/10 pb-20 pt-6 sm:flex-row sm:justify-between 2xl:pb-6 short:pt-4"
       >
         <p class="text-sm text-subtle">© {{ new Date().getFullYear() }} {{ profile.fullName }}</p>
         <div class="flex gap-5 text-sm text-muted">

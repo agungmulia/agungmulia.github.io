@@ -11,6 +11,10 @@ export default {
   content: ['./index.html', './src/**/*.{vue,js}'],
   theme: {
     extend: {
+      screens: {
+        // Laptop screens that are wide but not tall: the layout tightens so a section still fits.
+        short: { raw: '(min-width: 768px) and (max-height: 820px)' },
+      },
       colors: {
         ink: themedColor('--color-ink'),
         surface: themedColor('--color-surface'),

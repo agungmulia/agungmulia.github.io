@@ -19,7 +19,7 @@ const icons = {
 </script>
 
 <template>
-  <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28">
+  <section id="skills" class="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-28 short:py-10">
     <div
       class="absolute -left-24 top-0 h-[28rem] w-[28rem] animate-breathe rounded-full blur-2xl"
       style="background: radial-gradient(circle, rgb(236 72 153 / 0.4), transparent 70%)"
@@ -34,12 +34,12 @@ const icons = {
         {{ t('skills.title') }} <span class="text-accent-pink">{{ t('skills.accent') }}</span>
       </h2>
 
-      <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 short:mt-8">
         <div
           v-for="(group, index) in skills"
           :key="group.id"
           data-reveal
-          class="glass-card rounded-3xl p-6"
+          class="glass-card rounded-3xl p-6 short:p-5"
           :class="
             index === skills.length - 1 &&
             'md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:col-start-2 lg:w-full'
