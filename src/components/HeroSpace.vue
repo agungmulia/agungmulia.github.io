@@ -1,76 +1,14 @@
 <script setup>
-// An astronaut floating across the hero and a small rocket that launches diagonally up and off the
-// top, on a loop. Both are inline SVG, drawn as flat cartoons with thick dark outlines.
+// An astronaut (public/img/astronaut.svg) floating across the hero and a small inline-SVG rocket
+// that launches diagonally up and off the top, on a loop.
 </script>
 
 <template>
   <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <!-- Astronaut: drifts along the bottom of the hero from the left edge to the right edge, bobbing and slowly tumbling -->
-    <div style="--d: 2.6s" class="intro-item absolute -left-48 bottom-[2%] w-20 sm:w-24 md:bottom-[3%] md:w-28 lg:w-32 short:bottom-[1%] short:w-24">
+    <!-- Astronaut (public/img/astronaut.svg): drifts along the bottom of the hero from the left edge to the right edge, bobbing and slowly tumbling -->
+    <div style="--d: 2.6s" class="intro-item absolute -left-48 bottom-[3%] w-16 sm:w-20 md:bottom-[6%] md:w-24 lg:w-28 short:bottom-[4%] short:w-20">
       <div class="astro-cross">
-        <svg class="space-float" viewBox="0 0 230 255" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
-          <defs>
-            <!-- Hard-edged shading, the flat cartoon way: white on the lit side, lavender on the other -->
-            <linearGradient id="suit" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="0.58" stop-color="#ffffff" />
-              <stop offset="0.58" stop-color="#ddd6f3" />
-              <stop offset="1" stop-color="#ddd6f3" />
-            </linearGradient>
-            <radialGradient id="visor" cx="0.3" cy="0.25" r="1">
-              <stop offset="0" stop-color="#4a2368" />
-              <stop offset="0.5" stop-color="#2a1340" />
-              <stop offset="1" stop-color="#120a1f" />
-            </radialGradient>
-          </defs>
-
-          <g transform="rotate(-10 115 140)" stroke="#2e1b3f" stroke-width="5.5">
-            <!-- backpack -->
-            <rect x="78" y="136" width="76" height="62" rx="14" fill="#cfc6ee" />
-
-            <!-- legs: outline underneath, white on top -->
-            <path d="M96 200 C92 216 80 224 68 222" stroke-width="29" />
-            <path d="M128 200 C138 214 148 224 158 230" stroke-width="29" />
-            <path d="M96 200 C92 216 80 224 68 222" stroke="#ffffff" stroke-width="18" />
-            <path d="M128 200 C138 214 148 224 158 230" stroke="#ffffff" stroke-width="18" />
-            <!-- boots -->
-            <rect x="48" y="212" width="28" height="24" rx="10" fill="#ddd6f3" transform="rotate(-18 62 224)" />
-            <g transform="rotate(38 166 236)">
-              <rect x="150" y="222" width="34" height="28" rx="11" fill="#ffffff" />
-              <path d="M160 230 V244 M167 230 V244 M174 230 V244" stroke-width="3.5" />
-            </g>
-
-            <!-- torso -->
-            <path d="M84 144 C84 136 96 132 115 132 C134 132 146 136 146 144 L148 184 C148 200 134 208 115 208 C96 208 82 200 82 184 Z" fill="url(#suit)" />
-            <path d="M83 178 C100 185 130 185 147 178" stroke-width="5.5" />
-            <rect x="94" y="152" width="42" height="28" rx="9" fill="#f4f1ff" />
-            <circle cx="125" cy="165" r="5" fill="#3b82f6" stroke-width="2.5" />
-            <path d="M102 157 L108 166 L102 175" stroke-width="2.8" />
-
-            <!-- arms: left one raised towards the helmet, right one stretched out -->
-            <path d="M86 150 C62 156 44 138 50 110" stroke-width="28" />
-            <path d="M86 150 C62 156 44 138 50 110" stroke="#ffffff" stroke-width="17" />
-            <ellipse cx="50" cy="100" rx="12" ry="14" fill="#ffffff" transform="rotate(-12 50 100)" />
-            <path d="M144 150 C162 158 176 158 188 150" stroke-width="28" />
-            <path d="M144 150 C162 158 176 158 188 150" stroke="#ddd6f3" stroke-width="17" />
-            <ellipse cx="194" cy="148" rx="14" ry="11" fill="#ddd6f3" transform="rotate(-20 194 148)" />
-
-            <!-- helmet: shell with ear caps, a big visor inside -->
-            <rect x="46" y="70" width="18" height="34" rx="9" fill="#ffffff" />
-            <rect x="166" y="70" width="18" height="34" rx="9" fill="#ddd6f3" />
-            <circle cx="115" cy="86" r="64" fill="url(#suit)" />
-            <path d="M68 50 C86 30 144 30 162 50" stroke-width="4" />
-            <ellipse cx="115" cy="94" rx="52" ry="45" fill="url(#visor)" />
-          </g>
-
-          <!-- gloss on the visor -->
-          <g transform="rotate(-10 115 140)">
-            <path d="M138 64 C154 68 160 86 156 104" stroke="#ffffff" stroke-width="8" opacity="0.72" />
-            <path d="M146 118 C143 124 138 128 132 129" stroke="#ffffff" stroke-width="5" opacity="0.45" />
-            <path d="M78 76 C81 68 88 62 96 61" stroke="#ffffff" stroke-width="5" opacity="0.42" />
-            <circle cx="86" cy="90" r="4" fill="#ffffff" opacity="0.6" />
-          </g>
-        </svg>
+        <img :src="`./img/astronaut.svg`" alt="" width="3143" height="4192" class="space-float" />
       </div>
     </div>
 
@@ -115,7 +53,8 @@
 </template>
 
 <style scoped>
-svg {
+svg,
+img {
   display: block;
   width: 100%;
   height: auto;
