@@ -74,8 +74,38 @@ html[data-theme-switch='to-dark']::view-transition-old(root) {
 /* No colour fades while the snapshot is taken, or the new theme is captured half-way. */
 html[data-theme-switch],
 html[data-theme-switch] body,
-html[data-theme-switch] * {
+html[data-theme-switch] *,
+html[data-lang-switch] *,
+html[data-lang-switch] *::before,
+html[data-lang-switch] *::after {
   transition: none !important;
+}
+
+/* Language switch: the new language is uncovered by a feathered edge sweeping from top to bottom,
+   with the new text coming in out of a slight blur. */
+@property --wipe {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+html[data-lang-switch]::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--wipe) - 25%), transparent var(--wipe));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--wipe) - 25%), transparent var(--wipe));
+  animation: lang-wipe 0.9s cubic-bezier(0.55, 0, 0.25, 1) both;
+}
+html[data-lang-switch]::view-transition-old(root) {
+  z-index: 1;
+}
+@keyframes lang-wipe {
+  from {
+    --wipe: 0%;
+    filter: blur(6px);
+  }
+  to {
+    --wipe: 125%;
+    filter: blur(0);
+  }
 }
 
 ::selection {
