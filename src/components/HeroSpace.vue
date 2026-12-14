@@ -1,15 +1,155 @@
 <script setup>
-// An astronaut (public/img/astronaut.svg) floating across the hero and a small inline-SVG rocket
-// that launches diagonally up and off the top, on a loop.
+import { onMounted, onUnmounted, ref } from 'vue'
+import { introActive } from '../composables/intro'
+
+// An astronaut (public/img/astronaut.svg) wandering around the hero, a small inline-SVG rocket that
+// launches diagonally up and off the top on a loop, and two planets.
+
+const root = ref(null)
+const astro = ref(null)
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const rand = (min, max) => min + Math.random() * (max - min)
+// The floating nav bar covers the top 78px of the hero; stay below it.
+const NAV_CLEARANCE = 86
+
+// The astronaut drifts to a random spot, then another, and so on. It never settles on a spot or a
+// line that would carry it behind the text: elements marked data-space-avoid are kept clear.
+let current // the animation in flight
+let pos = { x: 0, y: 0, r: 0 }
+let timer
+let stopped = false
+
+function pickTarget(size, area, avoid, from) {
+  const blocked = (x, y) =>
+    avoid.some((b) => x + size.w > b.left - 14 && x < b.right + 14 && y + size.h > b.top - 14 && y < b.bottom + 14)
+
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const x = rand(-size.w * 0.15, area.width - size.w * 0.85)
+    const y = rand(NAV_CLEARANCE, area.height - size.h * 1.05)
+    if (blocked(x, y)) continue
+    // The straight path there must be clear as well.
+    let clear = true
+    for (let step = 1; from && step < 14 && clear; step++) {
+      const t = step / 14
+      clear = !blocked(from.x + (x - from.x) * t, from.y + (y - from.y) * t)
+    }
+    if (clear) return { x, y }
+  }
+  return null
+}
+
+function measure() {
+  const area = root.value.getBoundingClientRect()
+  const size = { w: astro.value.offsetWidth, h: astro.value.offsetHeight }
+  const avoid = [...document.querySelectorAll('[data-space-avoid]')].map((el) => {
+    const r = el.getBoundingClientRect()
+    return { left: r.left - area.left, right: r.right - area.left, top: r.top - area.top, bottom: r.bottom - area.top }
+  })
+  return { area, size, avoid }
+}
+
+function wander() {
+  if (stopped || !root.value || !astro.value) return
+  const { area, size, avoid } = measure()
+
+  const target = pickTarget(size, area, avoid, pos)
+  if (!target) {
+    // Nowhere free right now (a very small screen): rest a moment and look again.
+    timer = setTimeout(wander, 3000)
+    return
+  }
+
+  const distance = Math.hypot(target.x - pos.x, target.y - pos.y)
+  const duration = Math.min(Math.max((distance / rand(26, 44)) * 1000, 7000), 18000)
+  const rotation = rand(-16, 16)
+  const previous = current
+  current = astro.value.animate(
+    [
+      { transform: `translate(${pos.x}px, ${pos.y}px) rotate(${pos.r}deg)` },
+      { transform: `translate(${target.x}px, ${target.y}px) rotate(${rotation}deg)` },
+    ],
+    { duration, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' },
+  )
+  previous?.cancel()
+  pos = { ...target, r: rotation }
+  current.onfinish = wander
+}
+
+onMounted(() => {
+  // Start in a free spot (the first one found), then drift from there.
+  const { area, size, avoid } = measure()
+  const start = pickTarget(size, area, avoid) ?? { x: area.width * 0.7, y: 40 }
+  pos = { ...start, r: 6 }
+  astro.value.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.r}deg)`
+  if (reduceMotion) return
+  timer = setTimeout(wander, introActive ? 3300 : 600)
+})
+onUnmounted(() => {
+  stopped = true
+  clearTimeout(timer)
+  current?.cancel()
+})
 </script>
 
 <template>
-  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <!-- Astronaut (public/img/astronaut.svg): drifts along the bottom of the hero from the left edge to the right edge, bobbing and slowly tumbling -->
-    <div style="--d: 2.6s" class="intro-item absolute -left-48 bottom-[3%] w-16 sm:w-20 md:bottom-[6%] md:w-24 lg:w-28 short:bottom-[4%] short:w-20">
-      <div class="astro-cross">
-        <img :src="`./img/astronaut.svg`" alt="" width="3143" height="4192" class="space-float" />
-      </div>
+  <div ref="root" class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <!-- Astronaut (public/img/astronaut.svg): wanders to random spots, bobbing as it goes -->
+    <div
+      ref="astro"
+      style="--d: 2.6s"
+      class="intro-item absolute left-0 top-0 w-16 sm:w-20 md:w-24 lg:w-28 short:w-20"
+    >
+      <img :src="`./img/astronaut.svg`" alt="" width="3143" height="4192" class="space-float" />
+    </div>
+
+    <!-- Ringed planet: upper right, turning very slowly -->
+    <div style="--d: 2.2s" class="intro-item absolute right-[3%] top-[14%] w-14 sm:w-[72px] md:right-[4%] md:top-[12%] md:w-24 lg:w-28 short:top-[15%] short:w-20">
+      <svg class="space-planet" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <linearGradient id="planet-a" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c4b5fd" />
+            <stop offset="0.62" stop-color="#a78bfa" />
+            <stop offset="0.62" stop-color="#7c3aed" />
+            <stop offset="1" stop-color="#7c3aed" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-22 100 100)" stroke="#371b45">
+          <!-- back half of the ring -->
+          <ellipse cx="100" cy="100" rx="94" ry="26" stroke-width="22" />
+          <ellipse cx="100" cy="100" rx="94" ry="26" stroke="#f9a8d4" stroke-width="12" />
+          <!-- planet -->
+          <circle cx="100" cy="100" r="58" fill="url(#planet-a)" stroke-width="6" />
+          <ellipse cx="78" cy="78" rx="11" ry="8" fill="#8b5cf6" stroke-width="3.5" />
+          <ellipse cx="124" cy="112" rx="14" ry="10" fill="#6d28d9" stroke-width="3.5" />
+          <circle cx="90" cy="124" r="6" fill="#8b5cf6" stroke-width="3" />
+          <path d="M62 66 C68 52 80 44 94 42" stroke="#ffffff" stroke-width="5" opacity="0.55" />
+          <!-- front half of the ring -->
+          <path d="M6 100 A94 26 0 0 0 194 100" stroke-width="22" />
+          <path d="M6 100 A94 26 0 0 0 194 100" stroke="#f9a8d4" stroke-width="12" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Small moon-planet: lower left -->
+    <div style="--d: 3.1s" class="intro-item absolute bottom-[9%] left-[2%] hidden w-8 sm:block md:left-[3%] md:w-11 lg:w-12">
+      <svg class="space-planet-b" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <linearGradient id="planet-b" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f9a8d4" />
+            <stop offset="0.62" stop-color="#f472b6" />
+            <stop offset="0.62" stop-color="#db2777" />
+            <stop offset="1" stop-color="#db2777" />
+          </linearGradient>
+        </defs>
+        <g stroke="#371b45">
+          <circle cx="50" cy="50" r="40" fill="url(#planet-b)" stroke-width="5" />
+          <ellipse cx="38" cy="38" rx="8" ry="6" fill="#ec4899" stroke-width="3" />
+          <ellipse cx="62" cy="58" rx="10" ry="7" fill="#be185d" stroke-width="3" />
+          <circle cx="40" cy="64" r="4.5" fill="#ec4899" stroke-width="2.5" />
+          <path d="M26 36 C30 26 38 20 48 18" stroke="#ffffff" stroke-width="4" opacity="0.55" />
+        </g>
+      </svg>
     </div>
 
     <!-- Rocket: launches from between the text and the portrait, diagonally up and off the top, then a pause -->
@@ -60,29 +200,6 @@ img {
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.3));
-}
-
-/* Across the hero, left to right, on a lazy wave. The 14rem offset matches the starting -left-48
-   plus the astronaut's own width so it fully leaves the screen before the loop restarts. */
-.astro-cross {
-  animation: astro-cross 42s linear 3.2s infinite backwards;
-}
-@keyframes astro-cross {
-  0% {
-    transform: translate(0, 10px);
-  }
-  25% {
-    transform: translate(calc(25vw + 4rem), -6px);
-  }
-  50% {
-    transform: translate(calc(50vw + 8rem), 24px);
-  }
-  75% {
-    transform: translate(calc(75vw + 12rem), -2px);
-  }
-  100% {
-    transform: translate(calc(100vw + 16rem), 14px);
-  }
 }
 
 .space-float {
@@ -148,17 +265,40 @@ img {
   }
 }
 
+.space-planet {
+  animation: space-planet 14s ease-in-out infinite;
+}
+@keyframes space-planet {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+.space-planet-b {
+  animation: space-planet-b 9s ease-in-out infinite;
+}
+@keyframes space-planet-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6px, -8px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .astro-cross,
+  .space-planet,
+  .space-planet-b,
   .space-float,
   .space-drift,
   .rocket-flame {
     animation: none;
   }
-  /* Parked where they are visible: the astronaut towards the right, the rocket part-way up. */
-  .astro-cross {
-    transform: translateX(calc(100vw - 14rem));
-  }
+  /* Parked where visible: the rocket part-way up (the astronaut is simply placed, see the script). */
   .rocket-fly {
     animation: none;
     opacity: 1;

@@ -110,7 +110,7 @@ function resetTilt(event) {
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
       <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12 short:gap-6">
-        <div class="text-center md:col-span-7 md:text-left">
+        <div data-space-avoid class="text-center md:col-span-7 md:text-left">
           <p class="intro-item mb-5 text-sm short:mb-3" style="--d: 0.6s">
             <span class="font-medium text-accent-text">{{ profile.role }}</span>
             <span class="mt-1 block text-subtle sm:mt-0 sm:ml-1 sm:inline"><span class="hidden sm:inline">· </span>{{ profile.location }}</span>
@@ -165,6 +165,7 @@ function resetTilt(event) {
 
       <div
         ref="statsRow"
+        data-space-avoid
         class="mt-12 grid grid-cols-3 gap-3 text-center sm:gap-5 md:mt-14 md:text-left short:mt-6"
       >
         <div
