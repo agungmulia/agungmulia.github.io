@@ -76,19 +76,88 @@ function wander() {
   current.onfinish = wander
 }
 
+// The rocket: every few seconds it lifts off from a free spot, at a random angle (mostly upwards),
+// accelerating until it has left the hero. Its path keeps clear of the text like the astronaut's.
+const rocket = ref(null)
+let rocketAnim
+let rocketTimer
+
+function launchRocket() {
+  if (stopped || !root.value || !rocket.value) return
+  const { area, avoid } = measure()
+  const w = rocket.value.offsetWidth
+  const h = rocket.value.offsetHeight
+  const reach = Math.max(w, h) * 1.2
+  const blocked = (x, y) =>
+    avoid.some((b) => x + w > b.left - 10 && x < b.right + 10 && y + h > b.top - 10 && y < b.bottom + 10)
+
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const sx = rand(0.04, 0.94) * area.width
+    const sy = rand(0.3, 0.95) * area.height
+    if (blocked(sx, sy)) continue
+
+    const angle = rand(-70, 70) // degrees clockwise from straight up
+    const rad = (angle * Math.PI) / 180
+    const dx = Math.sin(rad)
+    const dy = -Math.cos(rad)
+    // Follow the line until the rocket is fully outside the hero.
+    const tx = dx > 0 ? (area.width + reach - sx) / dx : dx < 0 ? (-reach - sx) / dx : Infinity
+    const ty = (-reach - sy) / dy
+    const length = Math.min(tx, ty)
+    const ex = sx + dx * length
+    const ey = sy + dy * length
+
+    let clear = true
+    for (let step = 1; step <= 24 && clear; step++) {
+      const t = step / 24
+      clear = !blocked(sx + (ex - sx) * t, sy + (ey - sy) * t)
+    }
+    if (!clear) continue
+
+    const duration = Math.min(Math.max((length / rand(170, 300)) * 1000, 3000), 7500)
+    rocketAnim = rocket.value.animate(
+      [
+        { transform: `translate(${sx}px, ${sy}px) rotate(${angle}deg)`, opacity: 0, offset: 0 },
+        { opacity: 1, offset: 0.1 },
+        { transform: `translate(${ex}px, ${ey}px) rotate(${angle}deg)`, opacity: 1, offset: 1 },
+      ],
+      { duration, easing: 'cubic-bezier(0.5, 0, 0.9, 0.7)' },
+    )
+    rocketAnim.onfinish = scheduleRocket
+    return
+  }
+  scheduleRocket(3000)
+}
+
+function scheduleRocket(delay = rand(4000, 11000)) {
+  if (stopped) return
+  rocketTimer = setTimeout(launchRocket, typeof delay === 'number' ? delay : rand(4000, 11000))
+}
+
 onMounted(() => {
   // Start in a free spot (the first one found), then drift from there.
   const { area, size, avoid } = measure()
   const start = pickTarget(size, area, avoid) ?? { x: area.width * 0.7, y: 40 }
   pos = { ...start, r: 6 }
   astro.value.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.r}deg)`
-  if (reduceMotion) return
+  if (reduceMotion) {
+    // Still: parked in a free spot, pointing up and to the right.
+    const rw = rocket.value.offsetWidth
+    const rh = rocket.value.offsetHeight
+    const spot = pickTarget({ w: rw, h: rh }, area, avoid) ?? { x: area.width * 0.6, y: 100 }
+    rocket.value.style.transform = `translate(${spot.x}px, ${spot.y}px) rotate(40deg)`
+    rocket.value.style.opacity = '1'
+    return
+  }
   timer = setTimeout(wander, introActive ? 3300 : 600)
+  rocketTimer = setTimeout(launchRocket, introActive ? 5200 : 2000)
 })
 onUnmounted(() => {
   stopped = true
   clearTimeout(timer)
+  clearTimeout(rocketTimer)
   current?.cancel()
+  rocketAnim?.cancel()
 })
 </script>
 
@@ -152,10 +221,10 @@ onUnmounted(() => {
       </svg>
     </div>
 
-    <!-- Rocket: launches from between the text and the portrait, diagonally up and off the top, then a pause -->
-    <div style="--d: 2.9s" class="intro-item absolute left-[44%] top-[84%] w-8 sm:w-10 md:w-12 lg:w-14">
-      <div class="rocket-fly">
-        <div class="rotate-45">
+    <!-- Rocket: now and then launches from a random spot, in a random direction, and flies off -->
+    <div style="--d: 2.9s" class="intro-item absolute left-0 top-0 w-8 sm:w-10 md:w-12 lg:w-14">
+      <div ref="rocket" style="opacity: 0">
+        <div>
           <svg class="space-drift" viewBox="0 0 120 210" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
             <defs>
               <linearGradient id="rocket-body" x1="0" y1="0" x2="1" y2="0">
@@ -216,29 +285,6 @@ img {
 }
 
 /* One launch every 16 seconds: a slow start, then it accelerates up and to the right, off screen. */
-.rocket-fly {
-  animation: rocket-fly 16s cubic-bezier(0.5, 0, 0.9, 0.6) 4s infinite backwards;
-  opacity: 0;
-}
-@keyframes rocket-fly {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  38% {
-    transform: translate(115vh, -115vh);
-    opacity: 1;
-  }
-  39%,
-  100% {
-    transform: translate(115vh, -115vh);
-    opacity: 0;
-  }
-}
-
 .space-drift {
   animation: space-drift 0.5s ease-in-out infinite alternate;
 }
@@ -297,12 +343,6 @@ img {
   .space-drift,
   .rocket-flame {
     animation: none;
-  }
-  /* Parked where visible: the rocket part-way up (the astronaut is simply placed, see the script). */
-  .rocket-fly {
-    animation: none;
-    opacity: 1;
-    transform: translate(20vh, -20vh);
   }
 }
 </style>
