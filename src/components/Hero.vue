@@ -7,6 +7,7 @@ import { useContent } from '../composables/useContent'
 import { useCvPreview } from '../composables/useCvPreview'
 import { scrollToSection as scrollTo } from '../composables/scrollToSection'
 import { introActive } from '../composables/intro'
+import HeroSpace from './HeroSpace.vue'
 import { tilt as cardTilt, resetTilt as resetCardTilt } from '../composables/glassTilt'
 
 const ThreeBackground = defineAsyncComponent(() => import('./ThreeBackground.vue'))
@@ -105,6 +106,7 @@ function resetTilt(event) {
 <template>
   <section id="home" class="relative flex items-center overflow-hidden bg-ink pb-16 pt-28 md:min-h-[100dvh] md:pb-12 md:pt-24 short:pb-6 short:pt-20">
     <ThreeBackground />
+    <HeroSpace />
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
       <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12 short:gap-6">
